@@ -1,0 +1,5 @@
+Human review notes, Hamid Tavakoli, Dec 27, 2026.
+The Level 2 draft, without SAP sections, also ran unchanged with zero flags, and its output was identical to Level 3. Removing the SAP sections made no difference to the table here. The likely reason is that the shell and spec already held the needed rules. This does not show that a SAP is unnecessary. This is a contrast with one run each, not proof. Code differences could be chance.
+Silent handling of unknown sex is not acceptable to me. The spec should require a warning when data do not fit expected values, so a person decides. A correct table can still hide weak code for unusual cases.
+Neither draft contained an error for the checker to find. Evidence that the checker catches errors comes from the 25 planted errors. Evidence that AI drafts can be correct with complete inputs comes from these two runs. Both statements must stay separate in the paper.
+Row order should follow the shell, population line first. Add the row order check with its test first, now that the checker freeze ends.
