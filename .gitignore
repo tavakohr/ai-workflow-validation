@@ -13,3 +13,7 @@ docs/agent-prompt.md
 
 # Subject level data, never committed
 data-raw/*.xpt
+
+# Other CDISC pilot source files, kept local
+data-raw/*.pdf
+data-raw/define.xml
