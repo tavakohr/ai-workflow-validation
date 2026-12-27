@@ -1,0 +1,7 @@
+Type: project
+Description: Fixed checker for AI assisted clinical programming output.
+Imports:
+    dplyr,
+    haven
+Suggests:
+    testthat
