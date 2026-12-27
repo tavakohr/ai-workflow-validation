@@ -4,4 +4,11 @@ Imports:
     dplyr,
     haven
 Suggests:
-    testthat
+    broom,
+    cards,
+    cardx,
+    emmeans,
+    mmrm,
+    pdftools,
+    testthat,
+    tidyr
