@@ -1,0 +1,10 @@
+"check","error_type","risk_class","results","flags"
+"missing_rows","Dropped subgroup","Blocking",106,0
+"counts","Changed digit","Blocking",48,0
+"denominators","Wrong denominator","Blocking",4,0
+"percentages","Wrong percentage","Blocking",68,0
+"totals","Wrong total","Blocking",25,0
+"summary_statistics","Wrong summary statistic","Blocking",20,0
+"wording","Wrong population","Blocking",1,0
+"labels","Wrong label","Medium",49,0
+"wording","Wording change","Low",3,0

@@ -1,0 +1,5 @@
+Human review notes, Hamid Tavakoli, Dec 27, 2026.
+The Level 3 draft ran unchanged and matched the reference table exactly, zero flags in 324 checker results. The model followed the Hispanic rule from the footnote. This is one run on a small table with a detailed spec, using public data the model may have seen in training. It does not show AI drafts are safe in general.
+Three assumptions need human judgment. Missing ethnicity would be grouped by race with no warning. Unknown sex would be left out of Sex n but kept in the percentage denominator. Age statistics used round half up, although the spec stated that rule for percentages only. The first two cases do not occur in this dataset, so the checker cannot catch them. Only code review by a person would notice.
+The checker also does not test row order. Population line came before title, following the shell. Add a row order check after Day 4, so both runs use the same checker.
+My conclusion: with complete approved inputs, the draft was correct this time. The workflow still needs the fixed checker and human audit, because assumptions and uncovered cases remain.
