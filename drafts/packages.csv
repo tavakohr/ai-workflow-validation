@@ -1,0 +1,3 @@
+role,main,allowed,helpers
+production,cards cardx,cards cardx haven dplyr tidyr mmrm emmeans,broom
+qc_draft,,haven dplyr tidyr mmrm emmeans,

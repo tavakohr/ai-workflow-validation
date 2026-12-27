@@ -1,0 +1,130 @@
+# The pack builder, the code runner, and the QC lock.
+
+source(file.path("..", "..", "drafts", "draft_functions.R"))
+
+test_that("a place that is not filled stops the build", {
+  expect_equal(fill_text("Table {csr_table}", list(csr_table = "1")), "Table 1")
+  expect_error(fill_text("Table {csr_table}", list(other = "1")), "not filled")
+})
+
+test_that("a CSR value in a pack is found", {
+  reference <- data.frame(stat = c("denom", "n", "pct", "pvalue"),
+                          value = c("123", "7", "45.6", "0.321*"))
+  expect_equal(leaked_values("Round to 1 decimal. N=xx. 7 rules.", reference), character())
+  expect_equal(leaked_values("about 45.6 percent", reference), "45.6")
+  expect_equal(leaked_values("p was 0.321", reference), "0.321")
+  expect_equal(leaked_values("N=123", reference), "123")
+})
+
+test_that("text that is not word for word is found", {
+  source_text <- c("Adverse events will be", "summarized by group.")
+  expect_equal(not_verbatim("- Adverse events will be summarized by group.", source_text),
+               character())
+  expect_length(not_verbatim("Adverse events are summarized by group.", source_text), 1)
+})
+
+test_that("only a reply with one R code block gives code", {
+  expect_equal(extract_code("Text\n```r\nx <- 1\ny <- 2\n```\nAssumptions"),
+               c("x <- 1", "y <- 2"))
+  expect_null(extract_code("No code here"))
+  expect_null(extract_code("```r\n1\n```\n```r\n2\n```"))
+  expect_null(extract_code("```r\nx <- 1"))
+})
+
+run_lines <- function(lines, seconds = 60) {
+  code <- file.path(tempdir(), "draft_code.R")
+  writeLines(lines, code)
+  run_code(code, character(), seconds)
+}
+
+test_that("code runs in its own folder and its output comes back", {
+  here <- getwd()
+  out <- run_lines(c("stopifnot(identical(list.files(), c('draft_code.R', 'run_log.txt')))",
+                     "writeLines('a', 'draft_output.csv')"))
+  expect_equal(out$reason, "")
+  expect_equal(out$output, "a")
+  expect_equal(getwd(), here)
+})
+
+test_that("code that stops, or gives no file, has a reason", {
+  expect_match(run_lines("stop('no')")$reason, "stopped")
+  expect_match(run_lines("x <- 1")$reason, "no draft_output.csv")
+  expect_match(run_lines("Sys.sleep(30)", seconds = 1)$reason, "stopped")
+})
+
+test_that("scoring stops without a lock, or after a change", {
+  folder <- tempfile()
+  dir.create(file.path(folder, "qc"), recursive = TRUE)
+  expect_error(check_lock(folder), "no lock")
+  writeLines("1", file.path(folder, "a.csv"))
+  write_lock(folder, "a.csv")
+  expect_true(check_lock(folder))
+  writeLines("2", file.path(folder, "a.csv"))
+  expect_error(check_lock(folder), "Changed after QC")
+})
+
+package_file <- file.path("..", "..", "drafts", "packages.csv")
+
+test_that("only production may use cards and cardx", {
+  production <- role_packages(package_file, "production")
+  qc_draft <- role_packages(package_file, "qc_draft")
+  expect_equal(production$main, c("cards", "cardx"))
+  expect_equal(qc_draft$main, character())
+  expect_equal(qc_draft$helpers, character())
+  expect_setequal(setdiff(production$allowed, production$main), qc_draft$allowed)
+  expect_error(role_packages(package_file, "other"), "No package list")
+})
+
+test_that("the package rule of each role is exact", {
+  expect_equal(package_rule(role_packages(package_file, "production")), paste(
+    "Use cards and cardx as the main method to calculate the numbers. You may also use",
+    "base R, haven, dplyr, tidyr, mmrm, and emmeans. Do not use any other package."))
+  expect_equal(package_rule(role_packages(package_file, "qc_draft")), paste(
+    "Use only these packages: base R, haven, dplyr, tidyr, mmrm, and emmeans.",
+    "You do not need to use all of them. Choose your own approach."))
+})
+
+test_that("the two packs of a table differ only in the package rule", {
+  drafts <- file.path("..", "..", "drafts")
+  for (table_id in unique(read.csv(file.path(drafts, "packs.csv"))$table_id)) {
+    pack <- function(role) {
+      readLines(file.path(drafts, table_id, paste0("full_input_", role, ".md")))
+    }
+    different <- which(pack("production") != pack("qc_draft"))
+    expect_length(different, 1)
+    for (role in c("production", "qc_draft")) {
+      expect_equal(pack(role)[different],
+                   paste("2.", package_rule(role_packages(package_file, role))))
+    }
+    expect_false(any(grepl("cards|cardx", pack("qc_draft"))))
+  }
+})
+
+test_that("packages in code are found, and loaded is not the same as used", {
+  found <- packages_in_code(c("library(haven)", "library('dplyr')", "library(tidyr)",
+                              "library(stats)", "# mmrm::mmrm()",
+                              "x <- read_xpt('adsl.xpt') |> filter(SAFFL == 'Y')",
+                              "y <- emmeans::emmeans(x)"))
+  expect_equal(found$loaded, c("dplyr", "emmeans", "haven", "tidyr"))
+  expect_equal(found$used, c("dplyr", "emmeans", "haven"))
+  for (code in c("x <- 1", "x <- (", "")) {
+    expect_equal(packages_in_code(code), list(loaded = character(), used = character()))
+  }
+})
+
+test_that("each pack has its checksum", {
+  drafts <- file.path("..", "..", "drafts")
+  packs <- read.csv(file.path(drafts, "packs.csv"))
+  settings <- read.csv(file.path("..", "..", "data", "table_settings.csv"))
+  expect_setequal(paste(packs$table_id, packs$role),
+                  outer(settings$table_id, c("production", "qc_draft"), paste))
+  now <- file_checksum(file.path(drafts, packs$table_id,
+                                 paste0("full_input_", packs$role, ".md")))
+  expect_equal(now, packs$sha256)
+})
+
+test_that("the QC script does not name the reference tables or scoring", {
+  code <- readLines(file.path("..", "..", "drafts", "run_qc.R"))
+  code <- code[!grepl("^ *#", code)]
+  expect_false(any(grepl("reference|scoring|discrepanc|csr", code, ignore.case = TRUE)))
+})

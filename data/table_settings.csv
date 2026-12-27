@@ -1,0 +1,3 @@
+table_id,csr_table,data_files,population,rule_set,tie_order
+t14-5-01,14-5.01,adsl.xpt adae.xpt,Safety,adverse_events,alphabetical
+t14-5-02,14-5.02,adsl.xpt adae.xpt,Safety,adverse_events,low_dose

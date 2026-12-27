@@ -17,3 +17,7 @@ data-raw/*.xpt
 # Other CDISC pilot source files, kept local
 data-raw/*.pdf
 data-raw/define.xml
+
+# Raw model replies and tool messages, kept local
+raw_response.json
+run_stderr.txt
