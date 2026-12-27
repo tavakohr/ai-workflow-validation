@@ -1,10 +1,10 @@
 # Blocking errors must never pass. These tests come first.
 
-test_that("the clean reference passes all eight checks with zero flags", {
+test_that("the clean reference passes all nine checks with zero flags", {
   results <- run_checks(reference, reference)
   expect_setequal(unique(results$check), c(
     "missing_rows", "counts", "denominators", "percentages",
-    "totals", "summary_statistics", "labels", "wording"
+    "totals", "summary_statistics", "labels", "row_order", "wording"
   ))
   expect_equal(nrow(failed(results)), 0)
 })

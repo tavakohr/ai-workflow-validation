@@ -102,6 +102,24 @@ check_labels <- function(reference, candidate) {
   )
 }
 
+# Row order, for rows found in both tables. One result that names the first row
+# out of place, because one moved row shifts every row after it.
+check_row_order <- function(reference, candidate) {
+  expected <- unique(row_key(reference))
+  found <- unique(row_key(align_arms(reference, candidate)))
+  expected <- expected[expected %in% found]
+  found <- found[found %in% expected]
+  moved <- which(expected != found)[1]
+  if (is.na(moved)) {
+    expected <- found <- "same order"
+  } else {
+    expected <- expected[moved]
+    found <- found[moved]
+  }
+  new_results("row_order", "Wrong row order", "Medium", expected, found,
+              detail = "first row out of place")
+}
+
 # Title, population line, and footnotes, including dropped and added text.
 # The population line is Blocking, because it names who was analyzed.
 check_wording <- function(reference, candidate, population_id = "population") {
@@ -121,7 +139,7 @@ check_wording <- function(reference, candidate, population_id = "population") {
               text_for(reference), text_for(candidate), ids, stat = "text")
 }
 
-# Run all eight checks and return one results table.
+# Run all nine checks and return one results table.
 run_checks <- function(reference, candidate) {
   results <- rbind(
     check_missing_rows(reference, candidate),
@@ -131,6 +149,7 @@ run_checks <- function(reference, candidate) {
     check_totals(reference, candidate),
     check_summary_statistics(reference, candidate),
     check_labels(reference, candidate),
+    check_row_order(reference, candidate),
     check_wording(reference, candidate)
   )
   rownames(results) <- NULL

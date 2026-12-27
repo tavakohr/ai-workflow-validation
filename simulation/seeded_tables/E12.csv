@@ -1,6 +1,6 @@
 "table_id","row_id","section","label","arm","stat","value"
-"demog_seeded_E12","title","Title","","","text","Summary of Demographic Characteristics"
 "demog_seeded_E12","population","Title","","","text","Population: Safety"
+"demog_seeded_E12","title","Title","","","text","Summary of Demographic Characteristics"
 "demog_seeded_E12","pop_n","Population","N","Placebo","denom","86"
 "demog_seeded_E12","pop_n","Population","N","Xanomeline Low Dose","denom","84"
 "demog_seeded_E12","pop_n","Population","N","Xanomeline High Dose","denom","84"

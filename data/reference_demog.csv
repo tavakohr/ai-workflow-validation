@@ -1,6 +1,6 @@
 "table_id","row_id","section","label","arm","stat","value"
-"demog","title","Title","","","text","Summary of Demographic Characteristics"
 "demog","population","Title","","","text","Population: Safety"
+"demog","title","Title","","","text","Summary of Demographic Characteristics"
 "demog","pop_n","Population","N","Placebo","denom","86"
 "demog","pop_n","Population","N","Xanomeline Low Dose","denom","84"
 "demog","pop_n","Population","N","Xanomeline High Dose","denom","84"

@@ -88,8 +88,8 @@ text_row <- function(row_id, section, text) {
 age <- "Age (y)"
 race_section <- "Race (Origin)"
 reference <- rbind(
-  text_row("title", "Title", "Summary of Demographic Characteristics"),
   text_row("population", "Title", "Population: Safety"),
+  text_row("title", "Title", "Summary of Demographic Characteristics"),
   make_rows("pop_n", "Population", "N", "denom", function(d) as.character(nrow(d))),
   total_rows("age_n", age, "AGE"),
   make_rows("age_mean", age, "Mean", "mean", function(d) format_half_up(mean(d$AGE), 1)),
