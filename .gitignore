@@ -1,0 +1,12 @@
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
+renv/staging/
+*.html
+.DS_Store
+.Renviron
+
+# Private planning files, kept local
+HANDOFF.md
+docs/agent-prompt.md
