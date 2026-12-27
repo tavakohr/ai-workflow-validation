@@ -1,0 +1,6 @@
+"error_type","risk_class","planted","caught","missed"
+"Changed digit","Blocking",5,5,0
+"Wrong denominator","Blocking",5,5,0
+"Dropped subgroup","Blocking",5,5,0
+"Wrong label","Medium",5,5,0
+"Wording change","Low",5,5,0
