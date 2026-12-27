@@ -50,7 +50,9 @@ check_percentages <- function(reference, candidate) {
 }
 
 # Two tests inside the candidate: arms add up to Total, and groups add up to n.
-check_totals <- function(reference, candidate, total_arm = "Total", n_label = "n") {
+# Each test runs only if it applies to the table.
+check_totals <- function(reference, candidate, total_arm = "Total", n_label = "n",
+                         test_arms = TRUE, test_groups = TRUE) {
   rows <- match_rows(reference, candidate)
   rows <- rows[rows$stat %in% c("n", "denom"), ]
   rows$number <- as_number(rows$found)
@@ -73,7 +75,7 @@ check_totals <- function(reference, candidate, total_arm = "Total", n_label = "n
                         number_text(group_sum), section_n$found,
                         section_n$row_id, section_n$arm, section_n$stat,
                         "groups add up to n")
-  rbind(arms, groups)
+  rbind(if (test_arms) arms, if (test_groups) groups)
 }
 
 check_summary_statistics <- function(reference, candidate) {
@@ -104,9 +106,12 @@ check_labels <- function(reference, candidate) {
 
 # Row order, for rows found in both tables. One result that names the first row
 # out of place, because one moved row shifts every row after it.
-check_row_order <- function(reference, candidate) {
-  expected <- unique(row_key(reference))
-  found <- unique(row_key(align_arms(reference, candidate)))
+# With by = "rows", only the order of the rows counts, not the order of the values
+# inside one row.
+check_row_order <- function(reference, candidate, by = "values") {
+  key <- if (by == "rows") function(table) table$row_id else row_key
+  expected <- unique(key(reference))
+  found <- unique(key(align_arms(reference, candidate)))
   expected <- expected[expected %in% found]
   found <- found[found %in% expected]
   moved <- which(expected != found)[1]
@@ -139,19 +144,65 @@ check_wording <- function(reference, candidate, population_id = "population") {
               text_for(reference), text_for(candidate), ids, stat = "text")
 }
 
-# Run all nine checks and return one results table.
-run_checks <- function(reference, candidate) {
+# Number of times an event was recorded.
+check_events <- function(reference, candidate) {
+  compare_values(reference, candidate, "events", "events", "Wrong event count")
+}
+
+# The number only. check_asterisks() looks at the asterisk.
+check_p_values <- function(reference, candidate) {
+  compare_values(reference, candidate, "pvalue", "p_values", "Wrong p-value",
+                 clean = function(x) sub("[*]$", "", x))
+}
+
+check_asterisks <- function(reference, candidate) {
+  rows <- match_rows(reference, candidate)
+  rows <- rows[rows$stat == "pvalue" & !is.na(rows$found), ]
+  shown <- function(x) ifelse(grepl("[*]$", x), "asterisk", "no asterisk")
+  new_results("asterisks", "Wrong asterisk", "Medium", shown(rows$value),
+              shown(rows$found), rows$row_id, rows$arm, rows$stat)
+}
+
+# One Blocking result for code that stops or gives no table.
+code_failed <- function(message) {
+  new_results("code_run", "Code failed", "Blocking", "a table", message)
+}
+
+# The settings for a table like demographics.
+default_settings <- list(arms_add_to_total = TRUE, groups_add_up = TRUE,
+                         row_order = "values")
+
+# Run all checks that apply and return one results table.
+run_checks <- function(reference, candidate, settings = default_settings) {
+  candidate <- fit_terms(candidate, settings)
   results <- rbind(
     check_missing_rows(reference, candidate),
     check_counts(reference, candidate),
     check_denominators(reference, candidate),
     check_percentages(reference, candidate),
-    check_totals(reference, candidate),
+    check_totals(reference, candidate, test_arms = settings$arms_add_to_total,
+                 test_groups = settings$groups_add_up),
     check_summary_statistics(reference, candidate),
     check_labels(reference, candidate),
-    check_row_order(reference, candidate),
-    check_wording(reference, candidate)
+    check_row_order(reference, candidate, by = settings$row_order),
+    check_wording(reference, candidate),
+    check_events(reference, candidate),
+    check_p_values(reference, candidate),
+    check_asterisks(reference, candidate)
   )
+  rownames(results) <- NULL
+  results
+}
+
+# Compare two tables cell by cell. Tests of a table against its own numbers are
+# left out, so each result is about one cell of the two tables.
+compare_tables <- function(first, second, settings = list()) {
+  settings$arms_add_to_total <- FALSE
+  settings$groups_add_up <- FALSE
+  settings$row_order <- "rows"
+  results <- run_checks(first, second, settings)
+  results <- results[results$detail != "against own count and N", ]
+  results$cells <- result_cells(results)
   rownames(results) <- NULL
   results
 }
