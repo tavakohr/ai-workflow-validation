@@ -1,0 +1,8 @@
+"table_id","row_id","arm","stat","error_type","risk_class","csr_value","adam_value","judgment"
+"t14-5-01","GASTROINTESTINAL DISORDERS","Xanomeline High Dose","pvalue","Rounding difference","Blocking","0.58","0.580","CSR and ADaM discrepancy"
+"t14-5-01","GASTROINTESTINAL DISORDERS | VOMITING","Xanomeline High Dose","pvalue","Rounding difference","Blocking","0.209","0.208","CSR and ADaM discrepancy"
+"t14-5-01","GASTROINTESTINAL DISORDERS | SALIVARY HYPERSECRETION","Xanomeline High Dose","pvalue","Rounding difference","Blocking","0.058","0.057","CSR and ADaM discrepancy"
+"t14-5-01","GENERAL DISORDERS AND ADMINISTRATION SIT | APPLICATION SITE ERYTHEMA","Xanomeline High Dose","pvalue","Rounding difference","Blocking","0.003","0.002","CSR and ADaM discrepancy"
+"t14-5-01","NERVOUS SYSTEM DISORDERS | SYNCOPE","Xanomeline Low Dose","pvalue","Rounding difference","Blocking","0.058","0.057","CSR and ADaM discrepancy"
+"t14-5-01","NERVOUS SYSTEM DISORDERS | SOMNOLENCE","Xanomeline Low Dose","pvalue","Rounding difference","Blocking","0.68","0.680","CSR and ADaM discrepancy"
+"t14-5-01","PSYCHIATRIC DISORDERS | CONFUSIONAL STATE","Xanomeline Low Dose","pvalue","Rounding difference","Blocking","0.68","0.680","CSR and ADaM discrepancy"
