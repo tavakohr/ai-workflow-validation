@@ -10,3 +10,6 @@ renv/staging/
 # Private planning files, kept local
 HANDOFF.md
 docs/agent-prompt.md
+
+# Subject level data, never committed
+data-raw/*.xpt
