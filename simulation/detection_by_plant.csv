@@ -1,0 +1,26 @@
+"error_id","error_type","risk_class","row_id","arm","stat","changed","original","planted","caught","flags_raised"
+"E01","Changed digit","Blocking","race_other","Total","n","value","1","9",TRUE,4
+"E02","Changed digit","Blocking","age_n","Xanomeline Low Dose","n","value","84","48",TRUE,3
+"E03","Changed digit","Blocking","race_n","Xanomeline High Dose","n","value","84","48",TRUE,3
+"E04","Changed digit","Blocking","race_african","Xanomeline Low Dose","n","value","6","9",TRUE,4
+"E05","Changed digit","Blocking","race_n","Total","n","value","254","245",TRUE,3
+"E06","Wrong denominator","Blocking","pop_n","Placebo","denom","value","86","68",TRUE,10
+"E07","Wrong denominator","Blocking","pop_n","Xanomeline Low Dose","denom","value","84","48",TRUE,10
+"E08","Wrong denominator","Blocking","pop_n","Xanomeline High Dose","denom","value","84","48",TRUE,11
+"E09","Wrong denominator","Blocking","pop_n","Total","denom","value","254","245",TRUE,7
+"E10","Wrong denominator","Blocking","pop_n","Total","denom","value","254","253",TRUE,3
+"E11","Dropped subgroup","Blocking","race_african","","","rows","8 rows","0 rows",TRUE,13
+"E12","Dropped subgroup","Blocking","age_gt80","","","rows","8 rows","0 rows",TRUE,13
+"E13","Dropped subgroup","Blocking","sex_f","","","rows","8 rows","0 rows",TRUE,13
+"E14","Dropped subgroup","Blocking","age_lt65","","","rows","8 rows","0 rows",TRUE,13
+"E15","Dropped subgroup","Blocking","race_caucasian","","","rows","8 rows","0 rows",TRUE,13
+"E16","Wrong label","Medium","race_african","","","label","African Descent","African",TRUE,1
+"E17","Wrong label","Medium","age_gt80","","","label",">80 yrs",">=80 yrs",TRUE,1
+"E18","Wrong label","Medium","sex_m","","","label","Male","Men",TRUE,1
+"E19","Wrong label","Medium","race_n","","","section","Race (Origin)","Race",TRUE,5
+"E20","Wrong label","Medium","","Xanomeline High Dose","","arm","Xanomeline High Dose","Xanomeline High",TRUE,1
+"E21","Wording change","Low","title","","text","value","Summary of Demographic Characteristics","Summary of Demographic Data",TRUE,1
+"E22","Wording change","Low","footnote_1","","text","value","Percentages are based on the number of subjects in the safety population within each treatment group.","Percentages are based on the number of subjects in the safety population in each treatment group.",TRUE,1
+"E23","Wording change","Low","footnote_1","","text","value","Percentages are based on the number of subjects in the safety population within each treatment group.","Percentages are based on the number of subjects in the safety population within each treatment group",TRUE,1
+"E24","Wording change","Low","footnote_2","","text","value","Hispanic subjects are counted only in the Hispanic row.","Hispanic subjects are counted in the Hispanic row.",TRUE,1
+"E25","Wording change","Low","footnote_2","","text","value","Hispanic subjects are counted only in the Hispanic row.","Hispanic subjects are counted only in the Hispanic group.",TRUE,1
