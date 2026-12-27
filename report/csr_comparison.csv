@@ -1,0 +1,107 @@
+"row_id","section","label","arm","stat","reference_value","csr_value","match"
+"pop_n","Population","N","Placebo","denom","86","86",TRUE
+"pop_n","Population","N","Xanomeline Low Dose","denom","84","84",TRUE
+"pop_n","Population","N","Xanomeline High Dose","denom","84","84",TRUE
+"pop_n","Population","N","Total","denom","254","254",TRUE
+"age_n","Age (y)","n","Placebo","n","86","86",TRUE
+"age_n","Age (y)","n","Xanomeline Low Dose","n","84","84",TRUE
+"age_n","Age (y)","n","Xanomeline High Dose","n","84","84",TRUE
+"age_n","Age (y)","n","Total","n","254","254",TRUE
+"age_mean","Age (y)","Mean","Placebo","mean","75.2","75.2",TRUE
+"age_mean","Age (y)","Mean","Xanomeline Low Dose","mean","75.7","75.7",TRUE
+"age_mean","Age (y)","Mean","Xanomeline High Dose","mean","74.4","74.4",TRUE
+"age_mean","Age (y)","Mean","Total","mean","75.1","75.1",TRUE
+"age_sd","Age (y)","SD","Placebo","sd","8.59","8.59",TRUE
+"age_sd","Age (y)","SD","Xanomeline Low Dose","sd","8.29","8.29",TRUE
+"age_sd","Age (y)","SD","Xanomeline High Dose","sd","7.89","7.89",TRUE
+"age_sd","Age (y)","SD","Total","sd","8.25","8.25",TRUE
+"age_median","Age (y)","Median","Placebo","median","76.0","76.0",TRUE
+"age_median","Age (y)","Median","Xanomeline Low Dose","median","77.5","77.5",TRUE
+"age_median","Age (y)","Median","Xanomeline High Dose","median","76.0","76.0",TRUE
+"age_median","Age (y)","Median","Total","median","77.0","77.0",TRUE
+"age_min","Age (y)","Min","Placebo","min","52.0","52.0",TRUE
+"age_min","Age (y)","Min","Xanomeline Low Dose","min","51.0","51.0",TRUE
+"age_min","Age (y)","Min","Xanomeline High Dose","min","56.0","56.0",TRUE
+"age_min","Age (y)","Min","Total","min","51.0","51.0",TRUE
+"age_max","Age (y)","Max","Placebo","max","89.0","89.0",TRUE
+"age_max","Age (y)","Max","Xanomeline Low Dose","max","88.0","88.0",TRUE
+"age_max","Age (y)","Max","Xanomeline High Dose","max","88.0","88.0",TRUE
+"age_max","Age (y)","Max","Total","max","89.0","89.0",TRUE
+"age_lt65","Age (y)","<65 yrs","Placebo","n","14","14",TRUE
+"age_lt65","Age (y)","<65 yrs","Xanomeline Low Dose","n","8","8",TRUE
+"age_lt65","Age (y)","<65 yrs","Xanomeline High Dose","n","11","11",TRUE
+"age_lt65","Age (y)","<65 yrs","Total","n","33","33",TRUE
+"age_lt65","Age (y)","<65 yrs","Placebo","pct","16","16",TRUE
+"age_lt65","Age (y)","<65 yrs","Xanomeline Low Dose","pct","10","10",TRUE
+"age_lt65","Age (y)","<65 yrs","Xanomeline High Dose","pct","13","13",TRUE
+"age_lt65","Age (y)","<65 yrs","Total","pct","13","13",TRUE
+"age_65_80","Age (y)","65-80 yrs","Placebo","n","42","42",TRUE
+"age_65_80","Age (y)","65-80 yrs","Xanomeline Low Dose","n","47","47",TRUE
+"age_65_80","Age (y)","65-80 yrs","Xanomeline High Dose","n","55","55",TRUE
+"age_65_80","Age (y)","65-80 yrs","Total","n","144","144",TRUE
+"age_65_80","Age (y)","65-80 yrs","Placebo","pct","49","49",TRUE
+"age_65_80","Age (y)","65-80 yrs","Xanomeline Low Dose","pct","56","56",TRUE
+"age_65_80","Age (y)","65-80 yrs","Xanomeline High Dose","pct","65","65",TRUE
+"age_65_80","Age (y)","65-80 yrs","Total","pct","57","57",TRUE
+"age_gt80","Age (y)",">80 yrs","Placebo","n","30","30",TRUE
+"age_gt80","Age (y)",">80 yrs","Xanomeline Low Dose","n","29","29",TRUE
+"age_gt80","Age (y)",">80 yrs","Xanomeline High Dose","n","18","18",TRUE
+"age_gt80","Age (y)",">80 yrs","Total","n","77","77",TRUE
+"age_gt80","Age (y)",">80 yrs","Placebo","pct","35","35",TRUE
+"age_gt80","Age (y)",">80 yrs","Xanomeline Low Dose","pct","35","35",TRUE
+"age_gt80","Age (y)",">80 yrs","Xanomeline High Dose","pct","21","21",TRUE
+"age_gt80","Age (y)",">80 yrs","Total","pct","30","30",TRUE
+"sex_n","Sex","n","Placebo","n","86","86",TRUE
+"sex_n","Sex","n","Xanomeline Low Dose","n","84","84",TRUE
+"sex_n","Sex","n","Xanomeline High Dose","n","84","84",TRUE
+"sex_n","Sex","n","Total","n","254","254",TRUE
+"sex_m","Sex","Male","Placebo","n","33","33",TRUE
+"sex_m","Sex","Male","Xanomeline Low Dose","n","34","34",TRUE
+"sex_m","Sex","Male","Xanomeline High Dose","n","44","44",TRUE
+"sex_m","Sex","Male","Total","n","111","111",TRUE
+"sex_m","Sex","Male","Placebo","pct","38","38",TRUE
+"sex_m","Sex","Male","Xanomeline Low Dose","pct","40","40",TRUE
+"sex_m","Sex","Male","Xanomeline High Dose","pct","52","52",TRUE
+"sex_m","Sex","Male","Total","pct","44","44",TRUE
+"sex_f","Sex","Female","Placebo","n","53","53",TRUE
+"sex_f","Sex","Female","Xanomeline Low Dose","n","50","50",TRUE
+"sex_f","Sex","Female","Xanomeline High Dose","n","40","40",TRUE
+"sex_f","Sex","Female","Total","n","143","143",TRUE
+"sex_f","Sex","Female","Placebo","pct","62","62",TRUE
+"sex_f","Sex","Female","Xanomeline Low Dose","pct","60","60",TRUE
+"sex_f","Sex","Female","Xanomeline High Dose","pct","48","48",TRUE
+"sex_f","Sex","Female","Total","pct","56","56",TRUE
+"race_n","Race (Origin)","n","Placebo","n","86","86",TRUE
+"race_n","Race (Origin)","n","Xanomeline Low Dose","n","84","84",TRUE
+"race_n","Race (Origin)","n","Xanomeline High Dose","n","84","84",TRUE
+"race_n","Race (Origin)","n","Total","n","254","254",TRUE
+"race_caucasian","Race (Origin)","Caucasian","Placebo","n","75","75",TRUE
+"race_caucasian","Race (Origin)","Caucasian","Xanomeline Low Dose","n","72","72",TRUE
+"race_caucasian","Race (Origin)","Caucasian","Xanomeline High Dose","n","71","71",TRUE
+"race_caucasian","Race (Origin)","Caucasian","Total","n","218","218",TRUE
+"race_caucasian","Race (Origin)","Caucasian","Placebo","pct","87","87",TRUE
+"race_caucasian","Race (Origin)","Caucasian","Xanomeline Low Dose","pct","86","86",TRUE
+"race_caucasian","Race (Origin)","Caucasian","Xanomeline High Dose","pct","85","85",TRUE
+"race_caucasian","Race (Origin)","Caucasian","Total","pct","86","86",TRUE
+"race_african","Race (Origin)","African Descent","Placebo","n","8","8",TRUE
+"race_african","Race (Origin)","African Descent","Xanomeline Low Dose","n","6","6",TRUE
+"race_african","Race (Origin)","African Descent","Xanomeline High Dose","n","9","9",TRUE
+"race_african","Race (Origin)","African Descent","Total","n","23","23",TRUE
+"race_african","Race (Origin)","African Descent","Placebo","pct","9","9",TRUE
+"race_african","Race (Origin)","African Descent","Xanomeline Low Dose","pct","7","7",TRUE
+"race_african","Race (Origin)","African Descent","Xanomeline High Dose","pct","11","11",TRUE
+"race_african","Race (Origin)","African Descent","Total","pct","9","9",TRUE
+"race_hispanic","Race (Origin)","Hispanic","Placebo","n","3","3",TRUE
+"race_hispanic","Race (Origin)","Hispanic","Xanomeline Low Dose","n","6","6",TRUE
+"race_hispanic","Race (Origin)","Hispanic","Xanomeline High Dose","n","3","3",TRUE
+"race_hispanic","Race (Origin)","Hispanic","Total","n","12","12",TRUE
+"race_hispanic","Race (Origin)","Hispanic","Placebo","pct","3","3",TRUE
+"race_hispanic","Race (Origin)","Hispanic","Xanomeline Low Dose","pct","7","7",TRUE
+"race_hispanic","Race (Origin)","Hispanic","Xanomeline High Dose","pct","4","4",TRUE
+"race_hispanic","Race (Origin)","Hispanic","Total","pct","5","5",TRUE
+"race_other","Race (Origin)","Other","Placebo","n","0","0",TRUE
+"race_other","Race (Origin)","Other","Xanomeline Low Dose","n","0","0",TRUE
+"race_other","Race (Origin)","Other","Xanomeline High Dose","n","1","1",TRUE
+"race_other","Race (Origin)","Other","Total","n","1","1",TRUE
+"race_other","Race (Origin)","Other","Xanomeline High Dose","pct","1","1",TRUE
+"race_other","Race (Origin)","Other","Total","pct","<1","<1",TRUE
