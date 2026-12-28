@@ -1,0 +1,9 @@
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: ADLBHY: 3318 record(s) with missing VISITNUM; AVISITN is used for these records.
+Warning: Transaminase 1.5 x ULN: 8 subject(s) with a baseline result but no planned on-treatment result are excluded.
+Warning: Total Bili 1.5 x ULN and Transaminase 1.5 x ULN: 8 subject(s) with a baseline result but no planned on-treatment result are excluded.
+Transaminase 1.5 x ULN: 2 subject(s) High at baseline had both High and Normal planned visits. They are shown as Normal (footnote [1]); the SAP 'most extreme value' rule would show High.
+Total Bili 1.5 x ULN and Transaminase 1.5 x ULN: 0 subject(s) High at baseline had both High and Normal planned visits. They are shown as Normal (footnote [1]); the SAP 'most extreme value' rule would show High.
+draft_output.csv written with 59 rows.

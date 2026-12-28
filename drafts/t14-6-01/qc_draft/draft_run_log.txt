@@ -1,0 +1,6 @@
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: 1288 record(s) have a missing AVISITN (for example unscheduled visits) and are not summarised by visit.
+Warning: 10 record(s) at table visits have a missing AVAL and are not counted in N.
+draft_output.csv written with 4773 rows.

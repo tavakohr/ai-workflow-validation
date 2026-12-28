@@ -1,0 +1,4 @@
+"outcome","error_type","risk_class","cell","csr_value","production_value","qc_draft_value","flagged_by","judgment","distinct_error"
+"not flagged","Changed digit","Blocking","BILIRUBIN | Normal at Baseline | Normal @ Xanomeline Low Dose @ n","80","79","79","","CSR and ADaM discrepancy",""
+"not flagged","Wrong denominator","Blocking","BILIRUBIN | Normal at Baseline @ Xanomeline Low Dose @ denom","80","79","79","","CSR and ADaM discrepancy",""
+"not flagged","Wrong p-value","Blocking","BILIRUBIN @ Overall @ pvalue","0.353","0.357","0.357","","CSR and ADaM discrepancy",""

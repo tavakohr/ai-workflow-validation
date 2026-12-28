@@ -1,0 +1,13 @@
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: `zap_formats()` was deprecated in haven 2.6.0.
+ℹ Please use `zap_meta()` instead.
+Warning: There was 1 warning in `summarise()`.
+ℹ In argument: `aval = max(AVAL)`.
+Caused by warning in `max()`:
+! no non-missing arguments to max; returning -Inf
+Warning: VISITNUM is missing on 2814 record(s) with AVISITN 2 to 24; AVISITN is used to place them in the treatment period.
+Transaminase 1.5 x ULN: 244 of 254 safety subjects included; 2 without a baseline result; 8 with baseline but no treatment-period result; 2 High at baseline with both Normal and High visits (shown as Normal).
+Total Bili 1.5 x ULN and Transaminase 1.5 x ULN: 244 of 254 safety subjects included; 2 without a baseline result; 8 with baseline but no treatment-period result; 0 High at baseline with both Normal and High visits (shown as Normal).
+draft_output.csv written with 59 rows.

@@ -1,0 +1,3 @@
+"outcome","error_type","risk_class","cell","csr_value","production_value","qc_draft_value","flagged_by","judgment","distinct_error"
+"not flagged","Rounding difference","Blocking","CREATININE | Wk 8 @ Placebo @ chg_mean","-0.0","0.0","0.0","","rounding difference","zero mean change shown as -0.0 in the CSR"
+"false flag","Wrong count","Blocking","BILIRUBIN | End[1] @ Placebo @ n ;; BILIRUBIN | Wk 2 @ Placebo @ n ;; BILIRUBIN | Wk 4 @ Placebo @ n ;; BILIRUBIN | Wk 6 @ Placebo @ n ;; BILIRUBIN | Wk 8 @ Placebo @ n ;; BILIRUBIN | Wk 12 @ Placebo @ n ;; BILIRUBIN | Wk 16 @ Placebo @ n ;; BILIRUBIN | Wk 20 @ Placebo @ n ;; BILIRUBIN | Wk 24 @ Placebo @ n","","82","","rules","",""

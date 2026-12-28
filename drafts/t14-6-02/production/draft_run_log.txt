@@ -1,0 +1,18 @@
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+Warning: `zap_formats()` was deprecated in haven 2.6.0.
+ℹ Please use `zap_meta()` instead.
+Warning: 137 record(s) have an LBNRIND that disagrees with AVAL compared with A1LO and A1HI. LBNRIND is used.
+Warning: 1 record(s) have a missing AVAL but a valid LBNRIND. LBNRIND is used.

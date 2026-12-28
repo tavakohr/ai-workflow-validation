@@ -1,0 +1,4 @@
+NULL
+Warning: ADLBC/ADLBH: 6 record(s) with missing AVAL but a populated ANRIND; they are excluded.
+775 record(s) without a baseline result are excluded.
+draft_output.csv written with 4618 rows.

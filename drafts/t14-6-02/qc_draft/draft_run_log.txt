@@ -1,0 +1,6 @@
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: 115 on-treatment record(s) have LBNRIND that disagrees with AVAL compared to A1LO/A1HI (tests: CA, CREAT, HGB, MCH, URATE); LBNRIND is used.
+Warning: 5 on-treatment record(s) cannot be categorized and are treated as missing assessments.
+draft_output.csv written with 534 rows.

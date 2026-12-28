@@ -1,0 +1,7 @@
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: 10 record(s) have ANRIND but a missing AVAL; ANRIND is ignored on these records.
+228 subject/test combination(s) have a baseline result but no planned on-treatment result; not included in the table.
+7 subject/test combination(s) were abnormal at baseline and had both normal and abnormal planned values on treatment; counted as abnormal.
+draft_output.csv written with 578 rows.

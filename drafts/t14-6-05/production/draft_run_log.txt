@@ -1,0 +1,6 @@
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: 10 planned on-treatment record(s) have ANRIND but no AVAL; excluded.
+228 subject/test pair(s) have a baseline result but no planned on-treatment result; not included in the table.
+draft_output.csv written with 578 rows.

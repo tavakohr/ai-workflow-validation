@@ -1,0 +1,7 @@
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: 6 record(s) at table weeks have a missing AVAL; excluded.
+775 record(s) without a baseline result are not in the summary (footnote 1).
+Warning: 2942 analysis record(s) have a missing reference range limit; the stored ANRIND is used.
+draft_output.csv written with 4618 rows.
