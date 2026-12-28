@@ -90,8 +90,14 @@ record <- c(
   packages_allowed = paste(allowed, collapse = " "),
   packages_loaded = paste(found$loaded, collapse = " "),
   packages_used = paste(found$used, collapse = " "),
-  packages_not_allowed = paste(setdiff(union(found$loaded, found$used), allowed),
-                               collapse = " "),
+  # Only a direct call to a package outside the list is without permission.
+  packages_not_allowed = paste(setdiff(found$used, allowed), collapse = " "),
+  # Named in the code with library(), outside the list, but never called.
+  packages_outside_not_called = paste(setdiff(found$loaded, c(found$used, allowed)),
+                                      collapse = " "),
+  # Packages that other packages brought in, such as broom for cardx. Allowed.
+  packages_dependencies = paste(setdiff(run$packages, union(found$loaded, found$used)),
+                                collapse = " "),
   result = if (run$reason == "") "gave a table" else run$reason
 )
 write.table(data.frame(names(record), record), file.path(folder, "run_settings.csv"),

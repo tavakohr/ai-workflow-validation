@@ -46,6 +46,14 @@ test_that("code runs in its own folder and its output comes back", {
   expect_equal(getwd(), here)
 })
 
+test_that("packages brought in by another package are recorded, also after an error", {
+  lines <- c("library(dplyr)", "writeLines('a', 'draft_output.csv')")
+  expect_true(all(c("dplyr", "rlang") %in% run_lines(lines)$packages))
+  expect_false("stats" %in% run_lines(lines)$packages)
+  expect_true("rlang" %in% run_lines(c(lines, "stop('no')"))$packages)
+  expect_equal(packages_in_code(lines)$loaded, "dplyr")
+})
+
 test_that("code that stops, or gives no file, has a reason", {
   expect_match(run_lines("stop('no')")$reason, "stopped")
   expect_match(run_lines("x <- 1")$reason, "no draft_output.csv")

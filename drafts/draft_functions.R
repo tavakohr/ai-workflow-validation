@@ -150,22 +150,30 @@ extract_code <- function(reply) {
 }
 
 # Run a script once, unchanged, in a new folder that holds only the script and its
-# data. Returns the log, the output lines, and a reason if there is no output.
+# data. Returns the log, the output lines, a reason if there is no output, and all
+# packages in memory at the end. A small profile file outside the folder saves that
+# list when R closes. It does not change the script.
 run_code <- function(code_file, data_files, seconds = 300) {
   folder <- tempfile("draft_run_")
   dir.create(folder)
+  profile <- tempfile("profile_")
+  in_memory <- tempfile("packages_")
+  writeLines(sprintf(
+    "reg.finalizer(globalenv(), function(e) writeLines(loadedNamespaces(), %s), onexit = TRUE)",
+    deparse(in_memory)), profile)
   old <- getwd()
   on.exit({
     setwd(old)
-    unlink(folder, recursive = TRUE)
+    unlink(c(folder, profile, in_memory), recursive = TRUE)
   })
   stopifnot(file.copy(c(code_file, data_files), folder))
   libraries <- paste(normalizePath(.libPaths()), collapse = .Platform$path.sep)
   setwd(folder)
   status <- suppressWarnings(system2(
-    file.path(R.home("bin"), "Rscript"), c("--no-init-file", basename(code_file)),
+    file.path(R.home("bin"), "Rscript"), basename(code_file),
     stdout = "run_log.txt", stderr = "run_log.txt", timeout = seconds,
-    env = paste0("R_LIBS=", shQuote(libraries))
+    env = c(paste0("R_LIBS=", shQuote(libraries)),
+            paste0("R_PROFILE_USER=", shQuote(profile)))
   ))
   has_output <- file.exists("draft_output.csv")
   reason <- ""
@@ -174,7 +182,9 @@ run_code <- function(code_file, data_files, seconds = 300) {
   } else if (!has_output) {
     reason <- "the code wrote no draft_output.csv"
   }
-  list(reason = reason, log = readLines("run_log.txt", warn = FALSE),
+  base <- rownames(utils::installed.packages(priority = "base"))
+  packages <- if (file.exists(in_memory)) setdiff(readLines(in_memory), base)
+  list(reason = reason, packages = sort(packages), log = readLines("run_log.txt", warn = FALSE),
        output = if (has_output) readLines("draft_output.csv", warn = FALSE))
 }
 
