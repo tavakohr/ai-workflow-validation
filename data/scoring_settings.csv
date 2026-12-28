@@ -1,3 +1,9 @@
 table_id,reference_file,group_width,term_width
 t14-5-01,data/reference/t14-5-01.csv,40,38
 t14-5-02,data/reference/t14-5-02.csv,40,38
+t14-6-01,data/reference/t14-6-01.csv,,
+t14-6-02,data/reference/t14-6-02.csv,,
+t14-6-03,data/reference/t14-6-03.csv,,
+t14-6-04,data/reference/t14-6-04.csv,,
+t14-6-05,data/reference/t14-6-05.csv,,
+t14-6-06,data/reference/t14-6-06.csv,,

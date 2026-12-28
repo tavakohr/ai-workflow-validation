@@ -1,3 +1,9 @@
 table_id,csr_table,data_files,population,rule_set,tie_order,small_p_rule
 t14-5-01,14-5.01,adsl.xpt adae.xpt,Safety,adverse_events,alphabetical,no
 t14-5-02,14-5.02,adsl.xpt adae.xpt,Safety,adverse_events,low_dose,no
+t14-6-01,14-6.01,adlbc.xpt adlbh.xpt,Safety,lab_means,,yes
+t14-6-02,14-6.02,adsl.xpt adlbc.xpt adlbh.xpt,Safety,lab_range,,yes
+t14-6-03,14-6.03,adsl.xpt adlbc.xpt adlbh.xpt,Safety,lab_range,,yes
+t14-6-04,14-6.04,adsl.xpt adlbc.xpt adlbh.xpt,Safety,lab_shift_visit,,yes
+t14-6-05,14-6.05,adsl.xpt adlbc.xpt adlbh.xpt,Safety,lab_shift,,yes
+t14-6-06,14-6.06,adsl.xpt adlbhy.xpt,Safety,lab_hys_law,,yes
