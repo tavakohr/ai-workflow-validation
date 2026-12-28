@@ -1,0 +1,4 @@
+"table_id","flagged_by","false_flags","cause"
+"t14-1-02","QC draft","36","QC draft counted study completion, not Week 24 completion"
+"t14-6-01","rules","1","last value rule does not fit the CSR count for bilirubin"
+"demog","QC draft","1","QC draft swapped the title and population rows"
