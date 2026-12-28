@@ -47,6 +47,16 @@ package_rule <- function(packages) {
          "numbers. You may also use ", others, ". Do not use any other package.")
 }
 
+# Add the setup limit, one line, after the package rule of a production pack. The
+# function in that line needs a package that is not installed. Sections 14-5 and 14-6
+# ran before this line, so their packs stay the same. All other sections get it.
+with_setup_limit <- function(instructions, limit, role, table_id) {
+  if (role != "production" || grepl("^t14-[56]-", table_id)) return(instructions)
+  rule <- grep("^2[.] ", instructions)
+  stopifnot(length(rule) == 1, length(limit) == 1)
+  append(instructions, limit, after = rule)
+}
+
 # Packages in draft code. "loaded" are named in the code. "used" have at least one
 # function that the code calls. Packages that come with R are left out.
 packages_in_code <- function(code) {

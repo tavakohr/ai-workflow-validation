@@ -7,3 +7,16 @@ t14-6-03,14-6.03,adsl.xpt adlbc.xpt adlbh.xpt,Safety,lab_range,,yes
 t14-6-04,14-6.04,adsl.xpt adlbc.xpt adlbh.xpt,Safety,lab_shift_visit,,yes
 t14-6-05,14-6.05,adsl.xpt adlbc.xpt adlbh.xpt,Safety,lab_shift,,yes
 t14-6-06,14-6.06,adsl.xpt adlbhy.xpt,Safety,lab_hys_law,,yes
+t14-3-01,14-3.01,adsl.xpt adqsadas.xpt,Efficacy,eff_adas,,yes
+t14-3-02,14-3.02,adsl.xpt adqscibc.xpt,Efficacy,eff_cibic,,yes
+t14-3-03,14-3.03,adsl.xpt adqsadas.xpt,Efficacy,eff_adas,,yes
+t14-3-04,14-3.04,adsl.xpt adqscibc.xpt,Efficacy,eff_cibic,,yes
+t14-3-05,14-3.05,adsl.xpt adqsadas.xpt,Efficacy,eff_adas,,yes
+t14-3-06,14-3.06,adsl.xpt adqscibc.xpt,Efficacy,eff_cibic,,yes
+t14-3-07,14-3.07,adsl.xpt adqsadas.xpt,Completers,eff_adas,,yes
+t14-3-08,14-3.08,adsl.xpt adqsadas.xpt,Efficacy male,eff_adas,,yes
+t14-3-09,14-3.09,adsl.xpt adqsadas.xpt,Efficacy female,eff_adas,,yes
+t14-3-10,14-3.10,adsl.xpt adqsadas.xpt,Efficacy,eff_time,,yes
+t14-3-11,14-3.11,adsl.xpt adqsadas.xpt,Efficacy,eff_mmrm,,yes
+t14-3-12,14-3.12,adsl.xpt adqsnpix.xpt,Efficacy,eff_npix,,yes
+t14-3-13,14-3.13,adsl.xpt adqscibc.xpt,Efficacy,eff_category,,yes

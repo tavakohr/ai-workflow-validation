@@ -1,5 +1,5 @@
 # Build two input packs for each table, one for production and one for the QC draft.
-# They are the same, except for the package rule in the instructions.
+# They are the same, except for the package rule and the setup limit.
 # Run from the project root: Rscript drafts/build_packs.R
 #
 # Input:  drafts/shared/, drafts/packages.csv, drafts/<table>/2_shell.md, and the
@@ -24,10 +24,21 @@ roles <- c("production", "qc_draft")
 # Exact phrases with a number that looks like a CSR value. Only these phrases are
 # left out. The same number elsewhere stops the build.
 known_phrases <- c("as -0.0.", "significance level of 0.05")
+# The same, for copied text only. They look like N: the dose and the BMI classes in
+# define.xml, one window row in SAP section 8.2, and the missing item rule in 14.2.
+known_source_phrases <- c("81 = Xanomeline High Dose", "81mg per day", "25-<30", ">30",
+                          "BMIBL <30", "BMIBL >=30", "| Week 4 | 22-35 | 28 |",
+                          "more than 30%")
 
 # The shared files of each rule set: the output file rules, and the SAP sections.
 shared_files <- function(rule_set) {
   if (rule_set == "adverse_events") return(c("ae_output.md", "ae_sap_sections.md"))
+  if (rule_set %in% c("eff_adas", "eff_cibic", "eff_npix")) {
+    return(c("eff_output_ancova.md", "eff_sap_sections.md"))
+  }
+  if (rule_set %in% c("eff_mmrm", "eff_time", "eff_category")) {
+    return(c(sub("^eff_", "eff_output_", paste0(rule_set, ".md")), "eff_sap_sections.md"))
+  }
   stopifnot(startsWith(rule_set, "lab_"))
   c(sub("^lab_", "lab_output_", paste0(rule_set, ".md")), "lab_sap_sections.md")
 }
@@ -62,7 +73,8 @@ build_pack <- function(i, role) {
     c(variable_table(define_text, toupper(x)), value_level_table(define_text, toupper(x)))
   }))
   parts <- list(
-    "1_instructions" = fill_text(shared("instructions.md"), values),
+    "1_instructions" = with_setup_limit(fill_text(shared("instructions.md"), values),
+                                        shared("setup_limit.md"), role, table$table_id),
     "2_shell.md" = shell_with_rule(
       readLines(file.path("drafts", table$table_id, "2_shell.md")),
       shared("small_p_values.md"), table$small_p_rule),
@@ -78,14 +90,15 @@ build_pack <- function(i, role) {
   copied <- c(variables, sap)
   own <- pack[!pack %in% copied]
   # The number of the table itself is not a value.
-  without <- function(text) {
-    for (phrase in c(known_phrases, paste("Table", table$csr_table))) {
+  without <- function(text, more = NULL) {
+    for (phrase in c(known_phrases, more, paste("Table", table$csr_table))) {
       text <- gsub(phrase, "", text, fixed = TRUE)
     }
     text
   }
   leaked <- union(leaked_values(without(own), reference),
-                  leaked_values(without(copied), reference, decimals = 2))
+                  leaked_values(without(copied, known_source_phrases), reference,
+                                decimals = 2))
   if (length(leaked) > 0) {
     stop(table$table_id, " has CSR values: ", paste(leaked, collapse = ", "), call. = FALSE)
   }

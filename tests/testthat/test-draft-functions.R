@@ -113,16 +113,37 @@ test_that("the package rule of each role is exact", {
     "You do not need to use all of them. Choose your own approach."))
 })
 
-test_that("the two packs of a table differ only in the package rule", {
+test_that("the setup limit is one line after the package rule, for production only", {
+  text <- c("1. Read.", "2. Use cards.", "3. Write.")
+  with_line <- c("1. Read.", "2. Use cards.", "   A limit.", "3. Write.")
+  # Every section that runs after 14-5 and 14-6 gets the line.
+  for (table_id in c("t14-3-01", "t14-1-01", "t14-2-01", "t14-4-01", "t14-7-01")) {
+    expect_equal(with_setup_limit(text, "   A limit.", "production", table_id), with_line)
+  }
+  expect_equal(with_setup_limit(text, "   A limit.", "qc_draft", "t14-3-01"), text)
+  # Sections 14-5 and 14-6 ran before this line. Their packs must not change.
+  expect_equal(with_setup_limit(text, "   A limit.", "production", "t14-5-01"), text)
+  expect_equal(with_setup_limit(text, "   A limit.", "production", "t14-6-05"), text)
+  expect_error(with_setup_limit(text[-2], "   A limit.", "production", "t14-3-01"))
+  expect_error(with_setup_limit(text, c("a", "b"), "production", "t14-3-01"))
+})
+
+test_that("the two packs of a table differ only in the package rule and setup limit", {
   drafts <- file.path("..", "..", "drafts")
+  limit <- readLines(file.path(drafts, "shared", "setup_limit.md"))
+  expect_match(limit, "ard_car_anova() from cardx is not available", fixed = TRUE)
   for (table_id in unique(read.csv(file.path(drafts, "packs.csv"))$table_id)) {
     pack <- function(role) {
       readLines(file.path(drafts, table_id, paste0("full_input_", role, ".md")))
     }
-    different <- which(pack("production") != pack("qc_draft"))
+    production <- pack("production")
+    expect_equal(sum(production == limit), if (grepl("^t14-[56]-", table_id)) 0 else 1)
+    without_limit <- list(production = production[production != limit],
+                          qc_draft = pack("qc_draft"))
+    different <- which(without_limit$production != without_limit$qc_draft)
     expect_length(different, 1)
     for (role in c("production", "qc_draft")) {
-      expect_equal(pack(role)[different],
+      expect_equal(without_limit[[role]][different],
                    paste("2.", package_rule(role_packages(package_file, role))))
     }
     expect_false(any(grepl("cards|cardx", pack("qc_draft"))))
