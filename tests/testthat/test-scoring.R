@@ -70,6 +70,10 @@ test_that("failed production code is one Blocking error", {
   expect_equal(nrow(out), 1)
   expect_equal(out$error_type, "Code failed")
   expect_equal(out$outcome, "caught")
+  # The label says what the QC draft gave, not that it is missing.
+  expect_equal(out$qc_draft_value, "a table")
+  both_failed <- score_table(gold, NULL, NULL, flags, cuts)
+  expect_equal(both_failed$qc_draft_value, "no table")
 })
 
 test_that("a failed QC draft leaves only the rules", {
@@ -78,7 +82,7 @@ test_that("a failed QC draft leaves only the rules", {
   rules$source <- "rules"
   out <- score_table(gold, wrong, NULL, rules, cuts)
   expect_equal(out$flagged_by, "rules")
-  expect_equal(out$qc_draft_value, "no QC draft")
+  expect_equal(out$qc_draft_value, "no table")
 })
 
 test_that("the summary separates cells and distinct errors, and waits for judgment", {

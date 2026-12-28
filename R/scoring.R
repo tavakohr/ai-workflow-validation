@@ -37,7 +37,7 @@ score_table <- function(reference, production, qc_draft, qc_flags, settings) {
   }, character(1))
 
   # The QC draft value for the same cell, to show shared errors.
-  qc_value <- rep("no QC draft", nrow(errors))
+  qc_value <- rep(if (is.null(qc_draft)) "no table" else "a table", nrow(errors))
   if (!is.null(qc_draft) && !is.null(production)) {
     qc_results <- compare_tables(reference, qc_draft, settings)
     at <- match(paste(errors$check, errors$cells), paste(qc_results$check, qc_results$cells))
