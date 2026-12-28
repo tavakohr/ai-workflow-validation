@@ -5,10 +5,12 @@ Imports:
     haven
 Suggests:
     broom,
+    broom.helpers,
     cards,
     cardx,
     emmeans,
     mmrm,
+    parameters,
     pdftools,
     testthat,
     tidyr

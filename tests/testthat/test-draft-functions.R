@@ -100,6 +100,9 @@ test_that("only production may use cards and cardx", {
   expect_equal(production$main, c("cards", "cardx"))
   expect_equal(qc_draft$main, character())
   expect_equal(qc_draft$helpers, character())
+  # Helpers are installed for cardx. A draft may not call them.
+  expect_equal(production$helpers, c("broom", "broom.helpers", "parameters"))
+  expect_length(intersect(production$helpers, production$allowed), 0)
   expect_setequal(setdiff(production$allowed, production$main), qc_draft$allowed)
   expect_error(role_packages(package_file, "other"), "No package list")
 })
