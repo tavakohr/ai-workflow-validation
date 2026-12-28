@@ -13,10 +13,12 @@ arms <- c("Placebo", "Xanomeline Low Dose", "Xanomeline High Dose")
 stopifnot(!anyDuplicated(adsl$USUBJID), adsl$TRT01A %in% arms, adsl$SAFFL %in% c("Y", "N"))
 
 stopifnot(adsl$TRT01P %in% arms, adsl$EFFFL %in% c("Y", "N"), adsl$COMP24FL %in% c("Y", "N"),
+          adsl$ITTFL %in% c("Y", "N"),
           adsl$SEX %in% c("F", "M"))
 
-# Safety uses the actual treatment. Efficacy uses the planned treatment. Completers
-# are the efficacy subjects who completed Week 24. Source: SAP section 6, define.xml.
+# Safety uses the actual treatment. Efficacy and ITT use the planned treatment.
+# Completers are the efficacy subjects who completed Week 24. All subjects means all
+# subjects in ADSL. Source: SAP section 6, define.xml.
 efficacy <- adsl$EFFFL == "Y"
 count <- function(name, keep, treatment) {
   n <- table(factor(treatment[keep], arms))
@@ -27,7 +29,9 @@ population_n <- rbind(
   count("Efficacy", efficacy, adsl$TRT01P),
   count("Completers", efficacy & adsl$COMP24FL == "Y", adsl$TRT01P),
   count("Efficacy male", efficacy & adsl$SEX == "M", adsl$TRT01P),
-  count("Efficacy female", efficacy & adsl$SEX == "F", adsl$TRT01P)
+  count("Efficacy female", efficacy & adsl$SEX == "F", adsl$TRT01P),
+  count("ITT", adsl$ITTFL == "Y", adsl$TRT01P),
+  count("All subjects", TRUE, adsl$TRT01P)
 )
 write.csv(population_n, file.path("data", "population_n.csv"), row.names = FALSE)
 print(population_n, row.names = FALSE)
