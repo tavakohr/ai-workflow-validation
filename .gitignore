@@ -21,3 +21,4 @@ data-raw/define.xml
 # Raw model replies and tool messages, kept local
 raw_response.json
 run_stderr.txt
+draft_run_log_original.txt

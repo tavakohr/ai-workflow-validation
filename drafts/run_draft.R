@@ -72,7 +72,7 @@ if (is.null(code)) {
   data_files <- file.path("data-raw", strsplit(settings$data_files, " ")[[1]])
   run <- run_code(code_file, data_files)
 }
-writeLines(run$log, file.path(folder, "draft_run_log.txt"))
+save_log(run$log, folder)
 if (!is.null(run$output)) writeLines(run$output, file.path(folder, "draft_output.csv"))
 if (run$reason != "") writeLines(run$reason, file.path(folder, "code_failed.txt"))
 

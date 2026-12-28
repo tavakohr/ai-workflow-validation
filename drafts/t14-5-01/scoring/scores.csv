@@ -1,0 +1,8 @@
+"outcome","error_type","risk_class","cell","csr_value","production_value","qc_draft_value","flagged_by","judgment","distinct_error"
+"not flagged","Rounding difference","Blocking","GASTROINTESTINAL DISORDERS @ Xanomeline High Dose @ pvalue","0.58","0.580","0.580","","CSR and ADaM discrepancy",""
+"not flagged","Rounding difference","Blocking","GASTROINTESTINAL DISORDERS | VOMITING @ Xanomeline High Dose @ pvalue","0.209","0.208","0.208","","CSR and ADaM discrepancy",""
+"not flagged","Rounding difference","Blocking","GASTROINTESTINAL DISORDERS | SALIVARY HYPERSECRETION @ Xanomeline High Dose @ pvalue","0.058","0.057","0.057","","CSR and ADaM discrepancy",""
+"not flagged","Rounding difference","Blocking","GENERAL DISORDERS AND ADMINISTRATION SIT | APPLICATION SITE ERYTHEMA @ Xanomeline High Dose @ pvalue","0.003","0.002","0.002","","CSR and ADaM discrepancy",""
+"not flagged","Rounding difference","Blocking","NERVOUS SYSTEM DISORDERS | SYNCOPE @ Xanomeline Low Dose @ pvalue","0.058","0.057","0.057","","CSR and ADaM discrepancy",""
+"not flagged","Rounding difference","Blocking","NERVOUS SYSTEM DISORDERS | SOMNOLENCE @ Xanomeline Low Dose @ pvalue","0.68","0.680","0.680","","CSR and ADaM discrepancy",""
+"not flagged","Rounding difference","Blocking","PSYCHIATRIC DISORDERS | CONFUSIONAL STATE @ Xanomeline Low Dose @ pvalue","0.68","0.680","0.680","","CSR and ADaM discrepancy",""

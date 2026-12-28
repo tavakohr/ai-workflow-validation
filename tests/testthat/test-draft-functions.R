@@ -60,6 +60,21 @@ test_that("code that stops, or gives no file, has a reason", {
   expect_match(run_lines("Sys.sleep(30)", seconds = 1)$reason, "stopped")
 })
 
+test_that("subject ids are masked in the public log, and the original is kept", {
+  folder <- tempfile()
+  dir.create(folder)
+  path <- function(name) file.path(folder, name)
+  save_log(c("a", "subject 99-999-0001, 99-999-0002."), folder)
+  public <- readLines(path("draft_run_log.txt"))
+  expect_equal(public[3:4], c("a", "subject [subject id], [subject id]."))
+  expect_match(public[1], "masked")
+  expect_match(readLines(path("draft_run_log_original.txt"))[2], "99-999-0001")
+  unlink(path("draft_run_log_original.txt"))
+  save_log("no ids", folder)
+  expect_equal(readLines(path("draft_run_log.txt")), "no ids")
+  expect_false(file.exists(path("draft_run_log_original.txt")))
+})
+
 test_that("scoring stops without a lock, or after a change", {
   folder <- tempfile()
   dir.create(file.path(folder, "qc"), recursive = TRUE)

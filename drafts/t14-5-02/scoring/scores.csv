@@ -1,0 +1,2 @@
+"outcome","error_type","risk_class","cell","csr_value","production_value","qc_draft_value","flagged_by","judgment","distinct_error"
+"caught","Code failed","Blocking","code run","a table","no table","a table","rules","production error","function argument has the same name as a data column"

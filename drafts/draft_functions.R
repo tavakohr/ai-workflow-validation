@@ -188,6 +188,18 @@ run_code <- function(code_file, data_files, seconds = 300) {
        output = if (has_output) readLines("draft_output.csv", warn = FALSE))
 }
 
+# Save the log of a run. Subject ids are masked in the public copy. If there are any,
+# the original stays local as draft_run_log_original.txt.
+save_log <- function(log, folder) {
+  masked <- gsub("[0-9]{2}-[0-9]{3}-[0-9]{4}", "[subject id]", log)
+  if (!identical(masked, log)) {
+    writeLines(log, file.path(folder, "draft_run_log_original.txt"))
+    masked <- c("Note: subject ids are masked in this copy. Nothing else is changed.",
+                "", masked)
+  }
+  writeLines(masked, file.path(folder, "draft_run_log.txt"))
+}
+
 # Read a draft output, or return NULL with the reason in a message.
 read_output <- function(folder) {
   path <- file.path(folder, "draft_output.csv")

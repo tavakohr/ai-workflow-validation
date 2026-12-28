@@ -1,0 +1,10 @@
+Note: subject ids are masked in this copy. Nothing else is changed.
+
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: `zap_formats()` was deprecated in haven 2.6.0.
+ℹ Please use `zap_meta()` instead.
+Warning: adae.xpt: 36 record(s) have a seriousness criterion of Y but AESER is not Y, subject(s) [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], .... AESER is used as given.
+Error: Header counts could not be read from the cards result.
+Execution halted

@@ -1,0 +1,5 @@
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: ADAE.ASTDT is missing [11 record(s)]
+Warning: ADAE has events with a seriousness criterion or fatal outcome but AESER is not Y; AESER is used, so they are left out [36 record(s)]
