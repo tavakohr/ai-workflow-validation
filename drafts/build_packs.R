@@ -51,7 +51,9 @@ build_pack <- function(i, role) {
   }))
   parts <- list(
     "1_instructions" = fill_text(shared("instructions.md"), values),
-    "2_shell.md" = readLines(file.path("drafts", table$table_id, "2_shell.md")),
+    "2_shell.md" = shell_with_rule(
+      readLines(file.path("drafts", table$table_id, "2_shell.md")),
+      shared("small_p_values.md"), table$small_p_rule),
     "3_spec.md" = c("# Document: Table specification", "", "## Input data", "",
                     "Variable definitions from the study define.xml.", "", variables,
                     fill_text(shared("ae_output.md"), values)),

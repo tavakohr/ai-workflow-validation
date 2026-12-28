@@ -135,6 +135,17 @@ test_that("packages in code are found, and loaded is not the same as used", {
   }
 })
 
+test_that("every table after section 14-5 has the rule for small p-values", {
+  settings <- read.csv(file.path("..", "..", "data", "table_settings.csv"))
+  is_14_5 <- grepl("^14-5", settings$csr_table)
+  expect_equal(settings$small_p_rule, ifelse(is_14_5, "no", "yes"))
+  rule <- readLines(file.path("..", "..", "drafts", "shared", "small_p_values.md"))
+  expect_equal(shell_with_rule("shell", rule, "yes"), c("shell", rule))
+  expect_equal(shell_with_rule(c("shell", rule), rule, "yes"), c("shell", rule))
+  expect_equal(shell_with_rule("shell", rule, "no"), "shell")
+  expect_error(shell_with_rule("shell", rule, ""), "yes or no")
+})
+
 test_that("each pack has its checksum", {
   drafts <- file.path("..", "..", "drafts")
   packs <- read.csv(file.path(drafts, "packs.csv"))

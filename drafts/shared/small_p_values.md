@@ -1,0 +1,2 @@
+- Small p-values, with 3 decimals: a p-value that rounds to 0.000 is shown as 0.000. Do not use a "less than" sign.
+- Small p-values, with 4 decimals: a p-value below 0.0001 is shown as <.0001.

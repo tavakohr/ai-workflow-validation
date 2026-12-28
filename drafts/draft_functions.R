@@ -13,6 +13,13 @@ fill_text <- function(text, values) {
   text
 }
 
+# Add the rule for small p-values to the shell notes. "no" is only for section 14-5,
+# which ran before the rule. A shell that already has the rule is not changed.
+shell_with_rule <- function(shell, rule, use_rule) {
+  if (!use_rule %in% c("yes", "no")) stop("small_p_rule must be yes or no.", call. = FALSE)
+  if (use_rule == "no" || all(rule %in% shell)) shell else c(shell, rule)
+}
+
 # The packages of one role, from drafts/packages.csv. "main" is the main method.
 # "helpers" must be installed for the others to work, but a draft may not use them.
 role_packages <- function(path, role) {
