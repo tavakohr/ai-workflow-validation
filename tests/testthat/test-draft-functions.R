@@ -81,6 +81,18 @@ test_that("subject ids are masked in the public log, and the original is kept", 
   expect_false(file.exists(path("draft_run_log_original.txt")))
 })
 
+test_that("a subject id that R cuts off is masked too", {
+  folder <- tempfile()
+  dir.create(folder)
+  on.exit(unlink(folder, recursive = TRUE))
+  # Made-up ids.
+  for (cut in c("99-9 [... truncated]", "99-999-99 [... truncated]", "99- [... truncated]")) {
+    save_log(paste("Subjects: 99-999-9999,", cut), folder)
+    expect_equal(readLines(file.path(folder, "draft_run_log.txt"))[3],
+                 "Subjects: [subject id], [part of a subject id] [... truncated]")
+  }
+})
+
 test_that("scoring stops without a lock, or after a change", {
   folder <- tempfile()
   dir.create(file.path(folder, "qc"), recursive = TRUE)

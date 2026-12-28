@@ -240,6 +240,9 @@ run_code <- function(code_file, data_files, seconds = 300) {
 # the original stays local as draft_run_log_original.txt.
 save_log <- function(log, folder) {
   masked <- gsub("[0-9]{2}-[0-9]{3}-[0-9]{4}", "[subject id]", log)
+  # R cuts long warnings, sometimes in the middle of an id.
+  masked <- gsub("[0-9]{2}-[0-9-]{0,8}( *\\[[.]{3} truncated\\])",
+                 "[part of a subject id]\\1", masked)
   if (!identical(masked, log)) {
     writeLines(log, file.path(folder, "draft_run_log_original.txt"))
     masked <- c("Note: subject ids are masked in this copy. Nothing else is changed.",
