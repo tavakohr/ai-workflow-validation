@@ -2,3 +2,15 @@
 "Safety","Placebo",86
 "Safety","Xanomeline Low Dose",84
 "Safety","Xanomeline High Dose",84
+"Efficacy","Placebo",79
+"Efficacy","Xanomeline Low Dose",81
+"Efficacy","Xanomeline High Dose",74
+"Completers","Placebo",60
+"Completers","Xanomeline Low Dose",28
+"Completers","Xanomeline High Dose",30
+"Efficacy male","Placebo",33
+"Efficacy male","Xanomeline Low Dose",34
+"Efficacy male","Xanomeline High Dose",39
+"Efficacy female","Placebo",46
+"Efficacy female","Xanomeline Low Dose",47
+"Efficacy female","Xanomeline High Dose",35
