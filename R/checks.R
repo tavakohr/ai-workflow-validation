@@ -79,8 +79,9 @@ check_totals <- function(reference, candidate, total_arm = "Total", n_label = "n
 }
 
 check_summary_statistics <- function(reference, candidate) {
-  compare_values(reference, candidate, c("mean", "sd", "median", "min", "max"),
-                 "summary_statistics", "Wrong summary statistic")
+  stats <- c("mean", "sd", "median", "min", "max", "chg_mean", "chg_sd")
+  compare_values(reference, candidate, stats, "summary_statistics",
+                 "Wrong summary statistic")
 }
 
 # Row, section, and arm labels. One result per label, so one change is one flag.

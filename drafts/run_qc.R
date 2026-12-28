@@ -6,7 +6,9 @@
 #
 # Output: drafts/<table>/qc/qc_results.csv and lock.csv
 
-for (file in file.path("R", c("helpers.R", "checks.R", "qc_rules.R"))) source(file)
+for (file in file.path("R", c("helpers.R", "checks.R", "qc_rules.R", "qc_rules_lab.R"))) {
+  source(file)
+}
 source(file.path("drafts", "draft_functions.R"))
 
 table_id <- commandArgs(trailingOnly = TRUE)
@@ -32,9 +34,8 @@ if (is.null(production)) {
   results$cells <- "code run"
   results$source <- "rules"
 } else {
-  rules <- rule_sets[[settings$rule_set]](
-    production, shell_text(file.path(folder, "2_shell.md")), population_n,
-    settings$tie_order
+  rules <- find_rule_set(settings$rule_set)(
+    production, file.path(folder, "2_shell.md"), population_n, settings
   )
   rules$source <- "rules"
   results <- rules

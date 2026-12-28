@@ -121,7 +121,7 @@ is_rounding_difference <- function(expected, found) {
 }
 
 # Counts, minimum, and maximum are not rounded, so they are not in this list.
-rounded_stats <- c("pct", "mean", "sd", "median", "pvalue")
+rounded_stats <- c("pct", "mean", "sd", "median", "chg_mean", "chg_sd", "pvalue")
 
 # Compare values for some statistics. check_missing_rows() reports missing rows.
 compare_values <- function(reference, candidate, stats, check, error_type,
