@@ -120,3 +120,28 @@ test_that("an empty score gives an empty summary", {
   expect_equal(nrow(out$cells), 0)
   expect_equal(nrow(out$distinct), 0)
 })
+
+test_that("differences judged by cause count as caught or missed", {
+  scores <- data.frame(
+    outcome = c("not flagged", "not flagged", "caught", "not flagged", "false flag"),
+    error_type = "Changed digit", risk_class = "Blocking", cell = letters[1:5],
+    csr_value = "1", production_value = "2", qc_draft_value = "2", flagged_by = "",
+    judgment = c("document conflict", "undocumented CSR rule", "document conflict",
+                 "rounding difference", ""),
+    distinct_error = c("cause 1", "cause 2", "cause 1", "cause 3", "")
+  )
+  result <- summarize_scores(scores)
+  expect_equal(result$cells$missed, 3)
+  expect_equal(result$cells$caught, 1)
+  expect_equal(result$cells$waiting, 0)
+  expect_equal(result$cells$false_flags, 1)
+  expect_equal(result$distinct$judgment,
+               c("document conflict", "undocumented CSR rule", "rounding difference"))
+  expect_equal(result$distinct$caught, c(TRUE, FALSE, FALSE))
+  # Each cause needs a name, and one judgment.
+  unnamed <- scores
+  unnamed$distinct_error[1] <- ""
+  expect_error(summarize_scores(unnamed), "distinct_error")
+  scores$judgment[1] <- "rounding difference"
+  expect_error(summarize_scores(scores), "two judgments")
+})

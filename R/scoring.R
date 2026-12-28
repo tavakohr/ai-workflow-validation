@@ -67,7 +67,14 @@ score_table <- function(reference, production, qc_draft, qc_flags, settings) {
   out
 }
 
-judgments <- c("production error", "CSR and ADaM discrepancy", "reference error")
+# Judgments that count as caught or missed. The last three name the cause of a
+# difference from the CSR that is not a plain mistake in the code:
+# - document conflict: two input documents disagree, and the draft followed one.
+# - undocumented CSR rule: the CSR follows a rule that no input document gives.
+# - rounding difference: the CSR and the draft round the same number differently.
+counted_judgments <- c("production error", "document conflict", "undocumented CSR rule",
+                       "rounding difference")
+judgments <- c(counted_judgments, "CSR and ADaM discrepancy", "reference error")
 
 # Counts by error type and risk, for cells and for distinct errors.
 # An error that QC did not flag stays "waiting for judgment" until a person decides.
@@ -78,8 +85,9 @@ summarize_scores <- function(scores) {
   group <- rep("false_flags", nrow(scores))
   is_error <- scores$outcome != "false flag"
   group[is_error & scores$judgment == ""] <- "waiting"
-  group[is_error & scores$judgment == "production error"] <- "missed"
-  group[scores$outcome == "caught" & scores$judgment == "production error"] <- "caught"
+  counted <- scores$judgment %in% counted_judgments
+  group[is_error & counted] <- "missed"
+  group[scores$outcome == "caught" & counted] <- "caught"
   group[is_error & scores$judgment == "CSR and ADaM discrepancy"] <- "discrepancy"
   group[is_error & scores$judgment == "reference error"] <- "reference_error"
   groups <- c("caught", "missed", "false_flags", "waiting", "discrepancy", "reference_error")
@@ -100,16 +108,20 @@ summarize_scores <- function(scores) {
   # is the highest risk among its cells.
   real <- scores[group %in% c("caught", "missed"), ]
   if (any(real$distinct_error == "")) {
-    stop("Give each production error a distinct_error name.", call. = FALSE)
+    stop("Give each counted error a distinct_error name.", call. = FALSE)
   }
   distinct <- do.call(rbind, lapply(split(real, real$distinct_error), function(x) {
     risk <- c("Blocking", "Medium", "Low")
-    data.frame(distinct_error = x$distinct_error[1],
+    if (length(unique(x$judgment)) > 1) {
+      stop("One distinct error has two judgments: ", x$distinct_error[1], call. = FALSE)
+    }
+    data.frame(distinct_error = x$distinct_error[1], judgment = x$judgment[1],
                risk_class = risk[min(match(x$risk_class, risk))],
                cells = nrow(x), caught = any(x$outcome == "caught"))
   }))
   if (is.null(distinct)) {
-    distinct <- data.frame(distinct_error = character(), risk_class = character(),
+    distinct <- data.frame(distinct_error = character(), judgment = character(),
+                           risk_class = character(),
                            cells = integer(), caught = logical())
   }
   rownames(distinct) <- NULL
