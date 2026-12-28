@@ -177,6 +177,7 @@ rule_lab_structure <- function(output, grid) {
 rule_lab_counts <- function(output, population_n) {
   shown <- output[output$stat %in% c("n", "denom") & output$row_id != "pop_n" &
                     output$arm %in% all_arms, ]
+  if (nrow(shown) == 0) return(NULL)
   limit <- population_n[shown$arm]
   good <- grepl("^[0-9]+$", shown$value) & as_number(shown$value) %in% 0:max(population_n) &
     !is.na(limit) & as_number(shown$value) <= limit

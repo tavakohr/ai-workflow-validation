@@ -6,7 +6,8 @@
 #
 # Output: drafts/<table>/qc/qc_results.csv and lock.csv
 
-for (file in file.path("R", c("helpers.R", "checks.R", "qc_rules.R", "qc_rules_lab.R"))) {
+for (file in file.path("R", c("helpers.R", "checks.R", "qc_rules.R", "qc_rules_lab.R",
+                              "qc_rules_eff.R"))) {
   source(file)
 }
 source(file.path("drafts", "draft_functions.R"))

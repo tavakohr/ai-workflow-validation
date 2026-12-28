@@ -28,12 +28,12 @@ half_up <- function(x, digits) {
 shell_text <- function(path) {
   lines <- trimws(readLines(path, warn = FALSE))
   title <- lines[grep("^Table 14-", lines)[1] + 1]
-  # A note starts with "Note: " or with a number mark, such as [1]. Notes are below
-  # the last rule line, because a column header can have a number mark too.
+  # A note starts with "Note: ", "Note that ", or a number mark, such as [1]. Notes
+  # are below the last rule line, because a column header can have a number mark too.
   below <- lines[seq_along(lines) > max(0, grep("^-{40,}$", lines))]
-  notes <- sub("^Note: ", "", grep("^(Note: |[[][0-9]+[]] )", below, value = TRUE))
+  notes <- sub("^Note: ", "", grep("^(Note: |Note that |[[][0-9]+[]] )", below, value = TRUE))
   data.frame(
-    row_id = c("population", "title", paste0("footnote_", seq_along(notes))),
+    row_id = c("population", "title", sprintf("footnote_%d", seq_along(notes))),
     value = c(grep("^Population:", lines, value = TRUE)[1], title, notes)
   )
 }
@@ -308,13 +308,13 @@ run_ae_rules <- function(output, shell, population_n, tie_order) {
 }
 
 # The function for a rule set in data/table_settings.csv. The lab rule sets are in
-# qc_rules_lab.R.
+# qc_rules_lab.R, and the efficacy rule sets are in qc_rules_eff.R.
 find_rule_set <- function(name) {
   sets <- c(list(
     adverse_events = function(output, shell_file, population_n, settings) {
       run_ae_rules(output, shell_text(shell_file), population_n, settings$tie_order)
     }
-  ), lab_rule_sets)
+  ), lab_rule_sets, eff_rule_sets)
   if (!name %in% names(sets)) stop("Unknown rule set: ", name, call. = FALSE)
   sets[[name]]
 }

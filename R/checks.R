@@ -79,9 +79,16 @@ check_totals <- function(reference, candidate, total_arm = "Total", n_label = "n
 }
 
 check_summary_statistics <- function(reference, candidate) {
-  stats <- c("mean", "sd", "median", "min", "max", "chg_mean", "chg_sd")
+  stats <- c("mean", "sd", "median", "min", "max", "base_mean", "base_sd",
+             "chg_mean", "chg_sd", "chg_median", "chg_min", "chg_max")
   compare_values(reference, candidate, stats, "summary_statistics",
                  "Wrong summary statistic")
+}
+
+# LS means, differences of LS means, their standard errors, and confidence limits.
+check_model_estimates <- function(reference, candidate) {
+  stats <- c("ls_mean", "ls_se", "diff", "diff_se", "ci_low", "ci_high")
+  compare_values(reference, candidate, stats, "model_estimates", "Wrong model estimate")
 }
 
 # Row, section, and arm labels. One result per label, so one change is one flag.
@@ -184,6 +191,7 @@ run_checks <- function(reference, candidate, settings = default_settings) {
     check_totals(reference, candidate, test_arms = settings$arms_add_to_total,
                  test_groups = settings$groups_add_up),
     check_summary_statistics(reference, candidate),
+    check_model_estimates(reference, candidate),
     check_labels(reference, candidate),
     check_row_order(reference, candidate, by = settings$row_order),
     check_wording(reference, candidate),
