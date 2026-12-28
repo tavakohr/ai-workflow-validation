@@ -73,22 +73,31 @@ packages_in_code <- function(code) {
        used = sort(setdiff(union(with_name, owner), "")))
 }
 
+# Small helpers to read define.xml: plain text, matching pieces, and one attribute.
+plain <- function(x) {
+  codes <- c("&gt;" = ">", "&lt;" = "<", "&apos;" = "'", "&quot;" = "\"",
+             "&#xA0;" = " ", "&amp;" = "&")
+  for (code in names(codes)) x <- gsub(code, codes[[code]], x, fixed = TRUE)
+  trimws(gsub("[[:space:]\u00a0]+", " ", x))
+}
+pieces <- function(pattern, text) {
+  regmatches(text, gregexpr(pattern, text, perl = TRUE))[[1]]
+}
+attribute <- function(tag, name) {
+  m <- regmatches(tag, regexec(paste0("[[:space:]]", name, "=\"([^\"]*)\""), tag))[[1]]
+  if (length(m) == 2) plain(m[2]) else ""
+}
+# The whole element of one variable or value. It can be one closed tag, or have content.
+item_of <- function(define_text, id) {
+  item <- pieces(paste0("(?s)<ItemDef OID=\"", gsub(".", "\\.", id, fixed = TRUE),
+                        "\"(?:[^>]*/>|.*?</ItemDef>)"), define_text)
+  stopifnot(length(item) == 1)
+  item
+}
+
 # Variable list of one dataset from define.xml, as a Markdown table. It uses only
 # the variable definitions. The analysis results part of the file is not used.
 variable_table <- function(define_text, dataset) {
-  plain <- function(x) {
-    codes <- c("&gt;" = ">", "&lt;" = "<", "&apos;" = "'", "&quot;" = "\"",
-               "&#xA0;" = " ", "&amp;" = "&")
-    for (code in names(codes)) x <- gsub(code, codes[[code]], x, fixed = TRUE)
-    trimws(gsub("[[:space:]\u00a0]+", " ", x))
-  }
-  pieces <- function(pattern, text) {
-    regmatches(text, gregexpr(pattern, text, perl = TRUE))[[1]]
-  }
-  attribute <- function(tag, name) {
-    m <- regmatches(tag, regexec(paste0("[[:space:]]", name, "=\"([^\"]*)\""), tag))[[1]]
-    if (length(m) == 2) plain(m[2]) else ""
-  }
   group <- pieces(paste0("(?s)<ItemGroupDef OID=\"", dataset, "\".*?</ItemGroupDef>"),
                   define_text)
   stopifnot(length(group) == 1)
@@ -106,10 +115,7 @@ variable_table <- function(define_text, dataset) {
     if (length(values) == 0) "" else paste0("Values: ", paste(values, collapse = "; "), ".")
   }
   rows <- vapply(ids, function(id) {
-    # The whole variable element. It can be one closed tag, or have content.
-    item <- pieces(paste0("(?s)<ItemDef OID=\"", gsub(".", "\\.", id, fixed = TRUE),
-                          "\"(?:[^>]*/>|.*?</ItemDef>)"), define_text)
-    stopifnot(length(item) == 1)
+    item <- item_of(define_text, id)
     code_id <- attribute(item, "CodeListOID")
     text <- c(attribute(item, "Comment"), if (code_id != "") value_list(code_id))
     cells <- c(attribute(item, "Name"), attribute(item, "def:Label"),
@@ -120,6 +126,28 @@ variable_table <- function(define_text, dataset) {
     paste0("Structure: ", attribute(group, "def:Structure"), "."), "",
     "| Variable | Label | Type | Source, derivation, and values |",
     "| --- | --- | --- | --- |", rows, "")
+}
+
+# Value level definitions of one dataset from define.xml: variables whose derivation
+# depends on the parameter. Parameters with the same derivation are in one row. The
+# words are not changed. Datasets without such definitions give NULL.
+value_level_table <- function(define_text, dataset) {
+  lists <- pieces(paste0("(?s)<def:ValueListDef OID=\"ValueList\\.", dataset,
+                         "\\..*?</def:ValueListDef>"), define_text)
+  if (length(lists) == 0) return(NULL)
+  rows <- unlist(lapply(lists, function(list_text) {
+    variable <- sub("^.*\\.", "", attribute(list_text, "OID"))
+    ids <- vapply(pieces("(?s)<ItemRef [^>]*>", list_text), attribute, "", name = "ItemOID",
+                  USE.NAMES = FALSE)
+    items <- vapply(ids, function(id) item_of(define_text, id), "")
+    codes <- vapply(items, attribute, "", name = "Name", USE.NAMES = FALSE)
+    text <- vapply(items, attribute, "", name = "Comment", USE.NAMES = FALSE)
+    text <- factor(text, unique(text))
+    paste("|", variable, "|", tapply(codes, text, paste, collapse = ", "), "|",
+          gsub("|", "\\|", levels(text), fixed = TRUE), "|")
+  }))
+  c(paste0("### `", tolower(dataset), ".xpt`, derivations by parameter"), "",
+    "| Variable | PARAMCD | Derivation |", "| --- | --- | --- |", rows, "")
 }
 
 # Letters and digits only, to compare texts with different line breaks.
@@ -134,11 +162,14 @@ not_verbatim <- function(lines, source_text) {
   unname(lines[!found])
 }
 
-# CSR numbers that must not be in an input pack: N, and all values with decimals.
-leaked_values <- function(pack, reference) {
+# CSR numbers that must not be in an input pack: N in the column header, and all
+# values with decimals. Other counts are too small to tell from normal text.
+# decimals: the fewest decimals to look for.
+leaked_values <- function(pack, reference, decimals = 1) {
   numbers <- reference[reference$stat != "text", ]
-  keep <- numbers$stat == "denom" | grepl(".", numbers$value, fixed = TRUE)
-  values <- gsub("[*>]", "", unique(numbers$value[keep]))
+  is_n <- numbers$stat == "denom" & numbers$row_id == "pop_n"
+  keep <- is_n | grepl(sprintf("[.][0-9]{%d,}", decimals), numbers$value)
+  values <- gsub("[*>-]", "", unique(numbers$value[keep]))
   tokens <- unlist(regmatches(pack, gregexpr("[0-9]+(\\.[0-9]+)?", pack)))
   # The >0.99 rule is part of the shell. It is not a result.
   setdiff(intersect(values, tokens), "0.99")

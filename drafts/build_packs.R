@@ -16,10 +16,21 @@ source(file.path("drafts", "draft_functions.R"))
 
 roles <- c("production", "qc_draft")
 
-# Exact phrases with a section or visit number that looks like a CSR value. Only
-# these phrases are left out of the leak check. The same number elsewhere stops it.
-known_phrases <- c("11.3, and 15.5", "Appendix 15.5", "## 15.5. Coding",
-                   "SAP, Section 7.1", "7.1 = UNSCHEDULED 7.1", "UNSCHEDULED 7.1")
+# The leak check has two parts. Text written for this project is compared with every
+# CSR value. Text copied from the SAP and define.xml has many section and visit
+# numbers, such as 8.3. They look like CSR means with one decimal. So that text is
+# compared with N and the values with two or more decimals.
+#
+# Exact phrases with a number that looks like a CSR value. Only these phrases are
+# left out. The same number elsewhere stops the build.
+known_phrases <- c("as -0.0.", "significance level of 0.05")
+
+# The shared files of each rule set: the output file rules, and the SAP sections.
+shared_files <- function(rule_set) {
+  if (rule_set == "adverse_events") return(c("ae_output.md", "ae_sap_sections.md"))
+  stopifnot(startsWith(rule_set, "lab_"))
+  c(sub("^lab_", "lab_output_", paste0(rule_set, ".md")), "lab_sap_sections.md")
+}
 
 shared <- function(name) readLines(file.path("drafts", "shared", name))
 settings <- read.csv(file.path("data", "table_settings.csv"))
@@ -42,12 +53,13 @@ build_pack <- function(i, role) {
     package_rule = package_rule(role_packages(file.path("drafts", "packages.csv"), role)),
     data_files = paste0("`", data_files, "`", collapse = " and ")
   )
-  sap <- shared("ae_sap_sections.md")
+  use <- shared_files(table$rule_set)
+  sap <- shared(use[2])
   changed <- not_verbatim(sap[-(1:4)], csr_text)
   if (length(changed) > 0) stop("SAP text is not word for word: ", changed[1], call. = FALSE)
 
   variables <- unlist(lapply(sub("\\.xpt$", "", data_files), function(x) {
-    variable_table(define_text, toupper(x))
+    c(variable_table(define_text, toupper(x)), value_level_table(define_text, toupper(x)))
   }))
   parts <- list(
     "1_instructions" = fill_text(shared("instructions.md"), values),
@@ -56,15 +68,24 @@ build_pack <- function(i, role) {
       shared("small_p_values.md"), table$small_p_rule),
     "3_spec.md" = c("# Document: Table specification", "", "## Input data", "",
                     "Variable definitions from the study define.xml.", "", variables,
-                    fill_text(shared("ae_output.md"), values)),
+                    fill_text(shared(use[1]), values)),
     "4_sap_sections.md" = sap
   )
   pack <- unlist(lapply(parts, function(x) c(x, "")), use.names = FALSE)
 
   reference_file <- scoring$reference_file[scoring$table_id == table$table_id]
-  to_check <- pack
-  for (phrase in known_phrases) to_check <- gsub(phrase, "", to_check, fixed = TRUE)
-  leaked <- leaked_values(to_check, read_table_csv(reference_file))
+  reference <- read_table_csv(reference_file)
+  copied <- c(variables, sap)
+  own <- pack[!pack %in% copied]
+  # The number of the table itself is not a value.
+  without <- function(text) {
+    for (phrase in c(known_phrases, paste("Table", table$csr_table))) {
+      text <- gsub(phrase, "", text, fixed = TRUE)
+    }
+    text
+  }
+  leaked <- union(leaked_values(without(own), reference),
+                  leaked_values(without(copied), reference, decimals = 2))
   if (length(leaked) > 0) {
     stop(table$table_id, " has CSR values: ", paste(leaked, collapse = ", "), call. = FALSE)
   }

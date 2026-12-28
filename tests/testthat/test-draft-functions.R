@@ -8,12 +8,18 @@ test_that("a place that is not filled stops the build", {
 })
 
 test_that("a CSR value in a pack is found", {
-  reference <- data.frame(stat = c("denom", "n", "pct", "pvalue"),
-                          value = c("123", "7", "45.6", "0.321*"))
+  reference <- data.frame(row_id = c("pop_n", "a", "a", "a", "a", "b"),
+                          stat = c("denom", "n", "pct", "pvalue", "chg_mean", "denom"),
+                          value = c("123", "7", "45.6", "0.321*", "-8.7", "19"))
   expect_equal(leaked_values("Round to 1 decimal. N=xx. 7 rules.", reference), character())
   expect_equal(leaked_values("about 45.6 percent", reference), "45.6")
   expect_equal(leaked_values("p was 0.321", reference), "0.321")
   expect_equal(leaked_values("N=123", reference), "123")
+  expect_equal(leaked_values("a change of -8.7", reference), "8.7")
+  expect_equal(leaked_values("Section 8.7", reference, decimals = 2), character())
+  expect_equal(leaked_values("N=123, 0.321", reference, decimals = 2), c("123", "0.321"))
+  # The size of a baseline group is a small count, so it is not looked for.
+  expect_equal(leaked_values("Week 19", reference), character())
 })
 
 test_that("text that is not word for word is found", {
@@ -161,4 +167,19 @@ test_that("the QC script does not name the reference tables or scoring", {
   code <- readLines(file.path("..", "..", "drafts", "run_qc.R"))
   code <- code[!grepl("^ *#", code)]
   expect_false(any(grepl("reference|scoring|discrepanc|csr", code, ignore.case = TRUE)))
+})
+
+test_that("derivations by parameter come from define.xml word for word", {
+  item <- function(id, name, comment) {
+    paste0("<ItemDef OID=\"", id, "\"\n Name=\"", name, "\" Comment=\"", comment, "\"/>")
+  }
+  text <- paste(
+    "<def:ValueListDef OID=\"ValueList.LABX.AVAL\">",
+    "<ItemRef ItemOID=\"LABX.AVAL.A\"/><ItemRef ItemOID=\"LABX.AVAL.B\"/>",
+    "<ItemRef ItemOID=\"LABX.AVAL._A\"/></def:ValueListDef>",
+    item("LABX.AVAL.A", "A", "same rule"), item("LABX.AVAL.B", "B", "same rule"),
+    item("LABX.AVAL._A", "_A", "1 if x &gt; 2"))
+  rows <- value_level_table(text, "LABX")
+  expect_equal(rows[5:6], c("| AVAL | A, B | same rule |", "| AVAL | _A | 1 if x > 2 |"))
+  expect_null(value_level_table(text, "LAB"))
 })
