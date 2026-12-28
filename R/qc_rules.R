@@ -308,13 +308,14 @@ run_ae_rules <- function(output, shell, population_n, tie_order) {
 }
 
 # The function for a rule set in data/table_settings.csv. The lab rule sets are in
-# qc_rules_lab.R, and the efficacy rule sets are in qc_rules_eff.R.
+# qc_rules_lab.R, the efficacy rule sets are in qc_rules_eff.R, and the others are in
+# qc_rules_summary.R.
 find_rule_set <- function(name) {
   sets <- c(list(
     adverse_events = function(output, shell_file, population_n, settings) {
       run_ae_rules(output, shell_text(shell_file), population_n, settings$tie_order)
     }
-  ), lab_rule_sets, eff_rule_sets)
+  ), lab_rule_sets, eff_rule_sets, sum_rule_sets)
   if (!name %in% names(sets)) stop("Unknown rule set: ", name, call. = FALSE)
   sets[[name]]
 }

@@ -7,7 +7,7 @@
 # Output: drafts/<table>/qc/qc_results.csv and lock.csv
 
 for (file in file.path("R", c("helpers.R", "checks.R", "qc_rules.R", "qc_rules_lab.R",
-                              "qc_rules_eff.R"))) {
+                              "qc_rules_eff.R", "qc_rules_summary.R"))) {
   source(file)
 }
 source(file.path("drafts", "draft_functions.R"))
@@ -24,6 +24,8 @@ for (role in c("production", "qc_draft")) {
 if (dir.exists(file.path(folder, "qc"))) stop("QC is already done.", call. = FALSE)
 
 population <- read.csv(file.path("data", "population_n.csv"))
+# Some tables show more than one population. Their rules get all counts.
+settings$all_n <- population
 population <- population[population$population == settings$population, ]
 population_n <- setNames(population$n, population$arm)
 
