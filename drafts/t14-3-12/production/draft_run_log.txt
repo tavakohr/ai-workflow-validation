@@ -1,0 +1,21 @@
+Note: subject ids are masked in this copy. Nothing else is changed.
+
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+Warning: ADQSNPIX: 234 NPTOTMN record(s) have AVISITN other than 98.
+Warning: NPTOTMN: more than one record for 210 subject(s); the first record is used. Subjects: [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [part of a subject id] [... truncated]
+Warning: NPTOTMN differs from the mean of the windowed NPTOT records (ANL01FL = Y, Weeks 4-24) for 181 subject(s); the NPTOTMN value is used.
+Warning: 12 subject(s) have either an NPTOTMN value or windowed NPTOT records for Weeks 4-24, but not both.
+draft_output.csv written with 60 rows.

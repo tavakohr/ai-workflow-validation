@@ -1,0 +1,7 @@
+"outcome","error_type","risk_class","cell","csr_value","production_value","qc_draft_value","flagged_by","judgment","distinct_error"
+"not flagged","Changed digit","Blocking","Baseline @ Placebo @ n","59","60","60","","undocumented CSR rule","shared reading: baseline of all completers, not only those with a Week 24 value"
+"not flagged","Changed digit","Blocking","Baseline @ Xanomeline Low Dose @ n","27","28","28","","undocumented CSR rule","shared reading: baseline of all completers, not only those with a Week 24 value"
+"not flagged","Wrong summary statistic","Blocking","Baseline @ Placebo @ mean","23.2","22.9","22.9","","undocumented CSR rule","shared reading: baseline of all completers, not only those with a Week 24 value"
+"not flagged","Rounding difference","Blocking","Baseline @ Xanomeline Low Dose @ mean","24.0","24.1","24.1","","undocumented CSR rule","shared reading: baseline of all completers, not only those with a Week 24 value"
+"not flagged","Wrong summary statistic","Blocking","Baseline @ Placebo @ sd","11.74","11.81","11.81","","undocumented CSR rule","shared reading: baseline of all completers, not only those with a Week 24 value"
+"not flagged","Wrong summary statistic","Blocking","Baseline @ Xanomeline Low Dose @ sd","13.89","13.65","13.65","","undocumented CSR rule","shared reading: baseline of all completers, not only those with a Week 24 value"

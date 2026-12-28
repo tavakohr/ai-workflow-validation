@@ -1,0 +1,7 @@
+Note: subject ids are masked in this copy. Nothing else is changed.
+
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: NPTOTMN: AVAL differs from the mean of NPTOT records with ANL01FL = Y at Weeks 4-24; stored AVAL is used [172 case(s)]. Examples: [subject id], [subject id], [subject id], [subject id], [subject id]
+Warning: NPTOT: subject has records at Weeks 4-24 but no NPTOTMN value; not in the summary [12 case(s)]. Examples: [subject id], [subject id], [subject id], [subject id], [subject id]

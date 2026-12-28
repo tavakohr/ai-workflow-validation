@@ -1,0 +1,10 @@
+Note: subject ids are masked in this copy. Nothing else is changed.
+
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: `zap_formats()` was deprecated in haven 2.6.0.
+ℹ Please use `zap_meta()` instead.
+Warning: LOCF records without ANL01FL = Y; they are used in the LOCF rows [19 subject(s): [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], ...]
+Warning: Both an observed and an LOCF record exist for a visit; the observed record is used [19 subject(s): [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], ...]
+Warning: LOCF value differs from the last earlier flagged assessment; the LOCF record is used [16 subject(s): [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], ...]

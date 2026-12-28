@@ -1,0 +1,8 @@
+Note: subject ids are masked in this copy. Nothing else is changed.
+
+NULL
+Warning: package ‘haven’ was built under R version 4.6.2
+Warning: `zap_formats()` was deprecated in haven 2.6.0.
+ℹ Please use `zap_meta()` instead.
+Warning: Baseline: AVAL is not an integer; value is used as supplied [3 record(s); subjects: [subject id], [subject id], [subject id]]
+Warning: Week 24: AVAL is not an integer; value is used as supplied [7 record(s); subjects: [subject id], [subject id], [subject id], [subject id], [subject id], ...]

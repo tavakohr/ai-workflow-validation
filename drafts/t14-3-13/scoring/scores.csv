@@ -1,0 +1,4 @@
+"outcome","error_type","risk_class","cell","csr_value","production_value","qc_draft_value","flagged_by","judgment","distinct_error"
+"not flagged","Wrong p-value","Blocking","Week 8 @ Overall @ pvalue","0.2727","0.4782","0.4782","","undocumented CSR rule","shared reading: CMH test for general association, not for mean scores"
+"not flagged","Wrong p-value","Blocking","Week 16 @ Overall @ pvalue","0.4003","0.7699","0.7699","","undocumented CSR rule","shared reading: CMH test for general association, not for mean scores"
+"not flagged","Wrong p-value","Blocking","Week 24 @ Overall @ pvalue","0.6180","0.8685","0.8685","","undocumented CSR rule","shared reading: CMH test for general association, not for mean scores"

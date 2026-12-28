@@ -1,0 +1,7 @@
+Note: subject ids are masked in this copy. Nothing else is changed.
+
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: ACTOT AVAL is not an integer, as define.xml states, on 33 record(s), subject(s): [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], ... (15 in total). Values were used as they are.
+Warning: More than one candidate Week 24 record for subject(s): [subject id], [subject id]. One record per subject was kept by the sort rule.

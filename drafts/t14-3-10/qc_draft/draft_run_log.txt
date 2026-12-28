@@ -1,0 +1,8 @@
+Note: subject ids are masked in this copy. Nothing else is changed.
+
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: ACTOT AVAL is not a whole number; values are kept [30 record(s), 14 subject(s): [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], ...]
+Warning: LOCF records do not have ANL01FL = Y; they are still used [19 record(s), 19 subject(s): [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], ...]
+Warning: Both an observed and an LOCF record exist for a visit; the observed one is used [19 record(s), 19 subject(s): [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], ...]

@@ -1,0 +1,7 @@
+Note: subject ids are masked in this copy. Nothing else is changed.
+
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: Baseline: AVAL is not an integer; used unrounded. [records/subjects affected: 4] e.g. [subject id], [subject id], [subject id], [subject id]
+Warning: Week 8: AVAL is not an integer; used unrounded. [records/subjects affected: 5] e.g. [subject id], [subject id], [subject id], [subject id], [subject id]

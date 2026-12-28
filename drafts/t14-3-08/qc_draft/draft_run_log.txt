@@ -1,0 +1,5 @@
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: ADQSADAS.AVAL is specified as integer but has non-integer values on 33 ACTOT record(s). The values are used as given.
+Warning: ADQSADAS.BASE is specified as integer but has non-integer values on 17 ACTOT record(s). The values are used as given.

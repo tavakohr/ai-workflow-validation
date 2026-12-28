@@ -1,0 +1,9 @@
+Note: subject ids are masked in this copy. Nothing else is changed.
+
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: Week 8: LOCF records without ANL01FL = Y are accepted [15 record(s); [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], ...]
+Warning: Week 8: more than one analysis record per subject; observed before LOCF, then closest to target, then earliest is used [15 record(s); [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], ...]
+Warning: Week 16: LOCF records without ANL01FL = Y are accepted [2 record(s); [subject id], [subject id]]
+Warning: Week 16: more than one analysis record per subject; observed before LOCF, then closest to target, then earliest is used [2 record(s); [subject id], [subject id]]

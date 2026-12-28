@@ -1,0 +1,6 @@
+Note: subject ids are masked in this copy. Nothing else is changed.
+
+NULL
+Warning: ADAS-Cog (11) total is not an integer (33 case(s)) [[subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], ...]
+Completers: 118; with a baseline record: 118; with an observed Week 24 record: 116
+draft_output.csv written with 79 rows.

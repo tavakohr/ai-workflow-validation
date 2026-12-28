@@ -1,0 +1,9 @@
+Note: subject ids are masked in this copy. Nothing else is changed.
+
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: Baseline: AVAL is not an integer (4 case(s)). Subjects: [subject id], [subject id], [subject id], [subject id]
+Warning: Week 16: LOCF or baseline records without ANL01FL = Y are used (2 case(s)). Subjects: [subject id], [subject id]
+Warning: Week 16: more than one analysis record for a subject; the flagged, observed record closest to the target day is used (2 case(s)). Subjects: [subject id], [subject id]
+Warning: Week 16: AVAL is not an integer (10 case(s)). Subjects: [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id]

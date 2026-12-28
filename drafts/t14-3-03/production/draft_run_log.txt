@@ -1,0 +1,6 @@
+Note: subject ids are masked in this copy. Nothing else is changed.
+
+NULL
+Warning: `zap_formats()` was deprecated in haven 2.6.0.
+ℹ Please use `zap_meta()` instead.
+Warning: Week 8 LOCF record is not flagged with ANL01FL = Y and is not used [15 case(s)]. Examples: [subject id], [subject id], [subject id], [subject id], [subject id].
