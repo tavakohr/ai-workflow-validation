@@ -2,3 +2,6 @@ file,source_path,sha256
 csr.pdf,53-clin-stud-rep/535-rep-effic-safety-stud/5351-stud-rep-contr/cdiscpilot01/cdiscpilot01.pdf,0cab016c76abb3dcaef31110611c95dbd9cd00df083b35e6d28fd69fca0d842d
 define.xml,datasets/cdiscpilot01/analysis/adam/datasets/define.xml,7e6d580e0839564f6f119c4ba7e15963d3cf7cd0c88e9f3d7da5ad396221b1cd
 adae.xpt,datasets/cdiscpilot01/analysis/adam/datasets/adae.xpt,b8678e70946473a753bb01d002917f478bf51b59bdd0dc19587b97128059b6a0
+adlbc.xpt,datasets/cdiscpilot01/analysis/adam/datasets/adlbc.xpt,b9f6b5106965b5e2e3b33062a18710b58ceecc0c8cf1e54271849653037998ea
+adlbh.xpt,datasets/cdiscpilot01/analysis/adam/datasets/adlbh.xpt,de568850f5585266844abe6eb7ef0290ea130d90c3f023efcb9f13c2a586455b
+adlbhy.xpt,datasets/cdiscpilot01/analysis/adam/datasets/adlbhy.xpt,bb1c0c020aa1ef5af0a4b35467ad5bbdf2f4234dc8b97a333877182e62370682
