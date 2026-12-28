@@ -1,0 +1,16 @@
+NULL
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+Warning: ADVS: 2 selected record(s) have a missing AVAL; they are excluded.
+Warning: End of Treatment check against the last post-baseline value up to Week 24: 886 value(s) differ, 0 have no post-baseline visit value, 203 have no End of Treatment record. The ADVS records are used.
+Warning: ADVS: 999 End of Treatment record(s) come from a visit after Week 24 (VISITNUM > 12); they are kept.
+Warning: ADVS: 852 End of Treatment record(s) are dated after the last dose (ADT > TRTEDT); they are kept.

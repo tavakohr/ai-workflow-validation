@@ -1,0 +1,6 @@
+"outcome","error_type","risk_class","cell","csr_value","production_value","qc_draft_value","flagged_by","judgment","distinct_error"
+"not flagged","Changed digit","Blocking","Baseline BMI | <25 @ Xanomeline Low Dose @ n","47","46","46","","document conflict","shared reading: BMI group made from the value, one subject has a group but no value"
+"not flagged","Changed digit","Blocking","Baseline BMI | <25 @ Total @ n","150","149","149","","document conflict","shared reading: BMI group made from the value, one subject has a group but no value"
+"not flagged","Rounding difference","Blocking","Baseline BMI | <25 @ Xanomeline Low Dose @ pct","56","55","55","","document conflict","shared reading: BMI group made from the value, one subject has a group but no value"
+"not flagged","Wrong p-value","Blocking","MMSE @ Overall @ pvalue","0.5947","0.6039","0.6039","","document conflict","shared reading: SAP adds site to the model, the shell uses treatment only"
+"not flagged","Wrong p-value","Blocking","Baseline BMI | <25 @ Overall @ pvalue","0.2326","0.2235","0.2235","","document conflict","shared reading: BMI group made from the value, one subject has a group but no value"

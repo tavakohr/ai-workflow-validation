@@ -1,0 +1,7 @@
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: 2 selected ADVS record(s) have missing AVAL and are not counted in n.
+Warning: ADVS 'End of Treatment' records differ from the last scheduled post-baseline value on or before Week 24 (subject/parameter/position): 0 only in ADVS End of Treatment; 203 only in the derivation; 886 with different values. The ADVS records are used.
+Warning: 852 'End of Treatment' record(s) from 95 subject(s) are dated after the last dose (TRTEDT). They are kept.
+draft_output.csv written with 492 rows.

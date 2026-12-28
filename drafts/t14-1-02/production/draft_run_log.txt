@@ -1,0 +1,4 @@
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Note: 8 subject(s) have COMP24FL = 'Y' and DCREASCD not 'Completed'. They count as 'Completed Week 24' and are not in the reason rows.

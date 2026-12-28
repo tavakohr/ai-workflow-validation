@@ -1,0 +1,10 @@
+Note: subject ids are masked in this copy. Nothing else is changed.
+
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: CHG is missing for 1 Week 24 / End of Treatment record(s): [subject id]. They are not counted in the change rows.
+Warning: End of Treatment record comes from a visit that is not after baseline and on or before Week 24 (VISITNUM 12) for: [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], ... (111 subjects). The records are kept.
+Warning: End of Treatment weight is dated after the last dose (TRTEDT) for 95 subject(s): [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], ... (95 subjects). The records are kept.
+Warning: Subjects with a post-baseline weight up to Week 24 but no End of Treatment record: [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], ... (23 subjects). No value is imputed.
+Warning: End of Treatment weight differs from the last scheduled value up to Week 24 for: [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], [subject id], ... (88 subjects). The End of Treatment record in ADVS is used.

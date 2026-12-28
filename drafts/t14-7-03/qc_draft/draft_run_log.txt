@@ -1,0 +1,7 @@
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: ADVS 'End of Treatment' weights do not fully match the last post-baseline scheduled weight on or before Week 24: 88 subject(s) with a different value, 0 only in the ADVS records, 23 only in the derivation. The ADVS records are used.
+Warning: 95 end of treatment weight(s) are dated after the last dose (ADT > TRTEDT); they are kept.
+Warning: 111 end of treatment weight(s) come from a visit after Week 24 (VISITNUM >= 13); they are kept. Please review.
+draft_output.csv written with 96 rows.

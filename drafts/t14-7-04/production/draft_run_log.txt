@@ -1,0 +1,5 @@
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Note: 70 cm.xpt record(s) ended before first dose. They are included, because the documents define no time window.
+draft_output.csv written with 230 rows.

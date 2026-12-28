@@ -1,0 +1,2 @@
+"outcome","error_type","risk_class","cell","csr_value","production_value","qc_draft_value","flagged_by","judgment","distinct_error"
+"caught","Wrong row order","Medium","row order","pop_n | Safety Population [1]","Completers at Week 24 | Average daily dose (mg)","same order","QC draft and rules","production error","second N row placed after the completers block"

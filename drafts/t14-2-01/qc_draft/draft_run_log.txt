@@ -1,0 +1,11 @@
+Note: subject ids are masked in this copy. Nothing else is changed.
+
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Note: WEIGHTBL is missing for 1 ITT subject(s): [subject id]
+Note: BMIBL is missing for 1 ITT subject(s): [subject id]
+Warning: BMIBLGR1 does not agree with BMIBL. The category derived from BMIBL is used. [1 record(s): [subject id]]
+Note: Race (Origin) chi-square test has expected counts below 5.
+Note: Duration of disease categories chi-square test has expected counts below 5.
+Wrote 306 rows to draft_output.csv

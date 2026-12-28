@@ -1,0 +1,7 @@
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: ADVS 'End of Treatment' records do not fully match the last scheduled post-baseline value on or before Week 24: 886 differ in value, 0 have no such scheduled value, 203 have a scheduled value but no End of Treatment record. The ADVS records are used as supplied.
+Warning: 999 End of Treatment record(s) come from a visit after Week 24 (VISITNUM > 12), which does not fit the shell footnote; they are kept.
+Warning: 854 End of Treatment record(s) in 95 subject(s) are dated after the last dose (ADT > TRTEDT), although the footnote says 'on-treatment'; they are kept.
+draft_output.csv written with 330 rows.

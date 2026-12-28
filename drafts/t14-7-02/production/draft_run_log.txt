@@ -1,0 +1,10 @@
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+20 record(s) have no change from baseline because AVAL or BASE is missing; they are not counted in n.
+Warning message:
+877 End of Treatment value(s) differ from the last scheduled post-baseline value on or before Week 24; the End of Treatment record is used. 
+Warning message:
+203 subject/parameter/position combination(s) have a post-baseline value on or before Week 24 but no End of Treatment record; none is created. 
+Warning message:
+843 End of Treatment record(s) from 94 subject(s) are dated after the last dose (TRTEDT); they are kept. 

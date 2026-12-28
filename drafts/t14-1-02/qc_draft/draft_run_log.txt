@@ -1,0 +1,4 @@
+NULL
+Warning message:
+package ‘haven’ was built under R version 4.6.2 
+Warning: COMP24FL and DCREASCD disagree on completion: 8 ITT subject(s) have COMP24FL = 'Y' but DCREASCD is not 'Completed'; 0 have DCREASCD = 'Completed' but COMP24FL is not 'Y'. DCREASCD is used.
