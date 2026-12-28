@@ -147,7 +147,8 @@ test_that("the two packs of a table differ only in the package rule and setup li
   drafts <- file.path("..", "..", "drafts")
   limit <- readLines(file.path(drafts, "shared", "setup_limit.md"))
   expect_match(limit, "ard_car_anova() from cardx is not available", fixed = TRUE)
-  for (table_id in unique(read.csv(file.path(drafts, "packs.csv"))$table_id)) {
+  # The first demographics table has its own test below.
+  for (table_id in setdiff(read.csv(file.path(drafts, "packs.csv"))$table_id, "demog")) {
     pack <- function(role) {
       readLines(file.path(drafts, table_id, paste0("full_input_", role, ".md")))
     }
@@ -165,6 +166,29 @@ test_that("the two packs of a table differ only in the package rule and setup li
   }
 })
 
+test_that("the first demographics table keeps its old production pack and draft", {
+  drafts <- file.path("..", "..", "drafts", "demog")
+  level3 <- file.path("..", "..", "simulation", "ai_draft_level3")
+  same <- function(new, old) {
+    expect_equal(file_checksum(file.path(drafts, new)), file_checksum(file.path(level3, old)))
+  }
+  same("2_shell.md", "2_shell.md")
+  same("full_input_production.md", "full_input.md")
+  for (name in c("reply.md", "draft_code.R", "draft_output.csv", "draft_run_log.txt")) {
+    same(file.path("production", name), name)
+  }
+  # The QC pack has another file name in two lines, and another package rule.
+  production <- readLines(file.path(drafts, "full_input_production.md"))
+  qc_draft <- readLines(file.path(drafts, "full_input_qc_draft.md"))
+  different <- which(production != qc_draft)
+  expect_length(different, 3)
+  expect_equal(qc_draft[different[2]],
+               paste("2.", package_rule(role_packages(package_file, "qc_draft"))))
+  expect_equal(gsub("draft_output.csv", "demog.csv", qc_draft[different[c(1, 3)]], fixed = TRUE),
+               production[different[c(1, 3)]])
+  expect_error(demog_qc_pack(production[-7], "a rule"))
+})
+
 test_that("packages in code are found, and loaded is not the same as used", {
   found <- packages_in_code(c("library(haven)", "library('dplyr')", "library(tidyr)",
                               "library(stats)", "# mmrm::mmrm()",
@@ -179,8 +203,9 @@ test_that("packages in code are found, and loaded is not the same as used", {
 
 test_that("every table after section 14-5 has the rule for small p-values", {
   settings <- read.csv(file.path("..", "..", "data", "table_settings.csv"))
-  is_14_5 <- grepl("^14-5", settings$csr_table)
-  expect_equal(settings$small_p_rule, ifelse(is_14_5, "no", "yes"))
+  # The first demographics table is older than the rule, and has no p-values.
+  before <- grepl("^14-5", settings$csr_table) | settings$table_id == "demog"
+  expect_equal(settings$small_p_rule, ifelse(before, "no", "yes"))
   rule <- readLines(file.path("..", "..", "drafts", "shared", "small_p_values.md"))
   expect_equal(shell_with_rule("shell", rule, "yes"), c("shell", rule))
   expect_equal(shell_with_rule(c("shell", rule), rule, "yes"), c("shell", rule))

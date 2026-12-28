@@ -20,3 +20,13 @@ t14-3-10,14-3.10,adsl.xpt adqsadas.xpt,Efficacy,eff_time,,yes
 t14-3-11,14-3.11,adsl.xpt adqsadas.xpt,Efficacy,eff_mmrm,,yes
 t14-3-12,14-3.12,adsl.xpt adqsnpix.xpt,Efficacy,eff_npix,,yes
 t14-3-13,14-3.13,adsl.xpt adqscibc.xpt,Efficacy,eff_category,,yes
+t14-1-01,14-1.01,adsl.xpt,All subjects,sum_population,,yes
+t14-1-02,14-1.02,adsl.xpt,ITT,sum_disposition,,yes
+t14-1-03,14-1.03,adsl.xpt,All subjects,sum_sites,,yes
+t14-2-01,14-2.01,adsl.xpt,ITT,sum_demographics,,yes
+demog,14-2.01 short,adsl.xpt,Safety,sum_demographics_short,,no
+t14-4-01,14-4.01,adsl.xpt,Safety,sum_exposure,,yes
+t14-7-01,14-7.01,adsl.xpt advs.xpt,Safety,sum_vital_signs,,yes
+t14-7-02,14-7.02,adsl.xpt advs.xpt,Safety,sum_vital_change,,yes
+t14-7-03,14-7.03,adsl.xpt advs.xpt,Safety,sum_weight,,yes
+t14-7-04,14-7.04,adsl.xpt cm.xpt,Safety,sum_medications,,yes

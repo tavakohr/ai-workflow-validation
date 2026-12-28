@@ -36,6 +36,11 @@ shared_files <- function(rule_set) {
   if (rule_set %in% c("eff_adas", "eff_cibic", "eff_npix")) {
     return(c("eff_output_ancova.md", "eff_sap_sections.md"))
   }
+  if (startsWith(rule_set, "sum_")) {
+    # The two tables of vital signs have the same output file.
+    kind <- if (rule_set == "sum_vital_change") "vital_signs" else sub("^sum_", "", rule_set)
+    return(c(paste0("sum_output_", kind, ".md"), "sum_sap_sections.md"))
+  }
   if (rule_set %in% c("eff_mmrm", "eff_time", "eff_category")) {
     return(c(sub("^eff_", "eff_output_", paste0(rule_set, ".md")), "eff_sap_sections.md"))
   }
@@ -47,10 +52,17 @@ shared <- function(name) readLines(file.path("drafts", "shared", name))
 settings <- read.csv(file.path("data", "table_settings.csv"))
 scoring <- read.csv(file.path("data", "scoring_settings.csv"))
 # The first line of define.xml names its encoding.
-define_lines <- readLines(file.path("data-raw", "define.xml"), warn = FALSE)
-define_encoding <- sub('^.*encoding="([^"]+)".*$', "\\1", define_lines[1])
-define_text <- iconv(paste(define_lines, collapse = "\n"), define_encoding, "UTF-8")
-stopifnot(!is.na(define_text))
+read_define <- function(name) {
+  lines <- readLines(file.path("data-raw", name), warn = FALSE)
+  encoding <- sub('^.*encoding="([^"]+)".*$', "\\1", lines[1])
+  text <- iconv(paste(lines, collapse = "\n"), encoding, "UTF-8")
+  stopifnot(!is.na(text))
+  text
+}
+# The medications are in an SDTM file. It has its own define.xml.
+adam_define <- read_define("define.xml")
+sdtm_define <- read_define("sdtm_define.xml")
+define_of <- function(data_file) if (data_file == "cm.xpt") sdtm_define else adam_define
 
 # The SAP text must be word for word. SAP page headers and footers are left out.
 csr_text <- unlist(strsplit(pdftools::pdf_text(file.path("data-raw", "csr.pdf")), "\n"))
@@ -69,8 +81,9 @@ build_pack <- function(i, role) {
   changed <- not_verbatim(sap[-(1:4)], csr_text)
   if (length(changed) > 0) stop("SAP text is not word for word: ", changed[1], call. = FALSE)
 
-  variables <- unlist(lapply(sub("\\.xpt$", "", data_files), function(x) {
-    c(variable_table(define_text, toupper(x)), value_level_table(define_text, toupper(x)))
+  variables <- unlist(lapply(data_files, function(x) {
+    dataset <- toupper(sub("\\.xpt$", "", x))
+    c(variable_table(define_of(x), dataset), value_level_table(define_of(x), dataset))
   }))
   parts <- list(
     "1_instructions" = with_setup_limit(fill_text(shared("instructions.md"), values),
@@ -110,11 +123,24 @@ build_pack <- function(i, role) {
   parts
 }
 
+# The first demographics table already has its production draft, from the Level 3 test in
+# simulation/. Its production pack is the pack of that test, unchanged. The QC pack is
+# the same, except for the name of the output file and the package rule.
+build_demog_pack <- function(role) {
+  pack <- readLines(file.path("simulation", "ai_draft_level3", "full_input.md"))
+  if (role == "qc_draft") {
+    pack <- demog_qc_pack(pack, package_rule(role_packages(
+      file.path("drafts", "packages.csv"), role)))
+  }
+  setNames(list(pack), paste0("full_input_", role, ".md"))
+}
+
 # Build every pack in a temporary folder first. Copy them only if all are good.
 staging <- tempfile("packs_")
 jobs <- expand.grid(role = roles, i = seq_len(nrow(settings)), stringsAsFactors = FALSE)
 index <- do.call(rbind, Map(function(i, role) {
-  files <- build_pack(i, role)
+  is_demog <- settings$table_id[i] == "demog"
+  files <- if (is_demog) build_demog_pack(role) else build_pack(i, role)
   folder <- file.path(staging, settings$table_id[i])
   dir.create(folder, recursive = TRUE, showWarnings = FALSE)
   for (name in names(files)) writeLines(files[[name]], file.path(folder, name))

@@ -57,6 +57,15 @@ with_setup_limit <- function(instructions, limit, role, table_id) {
   append(instructions, limit, after = rule)
 }
 
+# The QC pack of the first demographics table, from its production pack. Only the name of
+# the output file and the package rule change.
+demog_qc_pack <- function(pack, rule) {
+  old_rule <- "2. Use base R, haven, and dplyr only."
+  stopifnot(sum(pack == old_rule) == 1, sum(grepl("`demog.csv`", pack, fixed = TRUE)) == 2)
+  pack[pack == old_rule] <- paste("2.", rule)
+  gsub("`demog.csv`", "`draft_output.csv`", pack, fixed = TRUE)
+}
+
 # Packages in draft code. "loaded" are named in the code. "used" have at least one
 # function that the code calls. Packages that come with R are left out.
 packages_in_code <- function(code) {
